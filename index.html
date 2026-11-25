@@ -55,10 +55,16 @@
                     🎁 Free Gift: Claim $50!
                 </button>
 
+                <!-- Odds / Drop Rates Button -->
+                <button id="open-odds-btn" class="flex items-center space-x-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-xs font-bold rounded-full transition-all text-cyan-300">
+                    <span>📊</span>
+                    <span>All Odds (100)</span>
+                </button>
+
                 <!-- Achievements Button -->
                 <button id="open-achievements-btn" class="flex items-center space-x-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold rounded-full transition-all">
                     <span>🏆</span>
-                    <span id="achievements-badge" class="bg-amber-500 text-black text-[10px] font-mono px-1.5 py-0.2 rounded-full font-black">0/12</span>
+                    <span id="achievements-badge" class="bg-amber-500 text-black text-[10px] font-mono px-1.5 py-0.2 rounded-full font-black">0/100</span>
                 </button>
 
                 <!-- Audio Toggle -->
@@ -184,13 +190,14 @@
 
             <!-- Rarity Filter Chips -->
             <div class="flex flex-wrap gap-2 mb-6">
-                <button class="filter-rarity-btn active px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white transition-all" data-rarity="all">All Rarities</button>
-                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all" data-rarity="common">Common (15)</button>
-                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-emerald-400 hover:bg-slate-700 transition-all" data-rarity="uncommon">Uncommon (15)</button>
-                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-blue-400 hover:bg-slate-700 transition-all" data-rarity="rare">Rare (14)</button>
-                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-purple-400 hover:bg-slate-700 transition-all" data-rarity="epic">Epic (10)</button>
-                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-amber-400 hover:bg-slate-700 transition-all" data-rarity="legendary">Legendary (6)</button>
+                <button class="filter-rarity-btn active px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white transition-all" data-rarity="all">All Emojis (100)</button>
+                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all" data-rarity="common">Common (25)</button>
+                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-emerald-400 hover:bg-slate-700 transition-all" data-rarity="uncommon">Uncommon (25)</button>
+                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-blue-400 hover:bg-slate-700 transition-all" data-rarity="rare">Rare (20)</button>
+                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-purple-400 hover:bg-slate-700 transition-all" data-rarity="epic">Epic (15)</button>
+                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-amber-400 hover:bg-slate-700 transition-all" data-rarity="legendary">Legendary (10)</button>
                 <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-pink-400 hover:bg-slate-700 transition-all" data-rarity="mythic">Mythic (4)</button>
+                <button class="filter-rarity-btn px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-amber-400 via-rose-500 to-indigo-600 text-white hover:opacity-90 transition-all border border-yellow-300 shadow-[0_0_15px_rgba(250,204,21,0.5)] animate-pulse" data-rarity="god">⚡ God (1) - 0.000001%</button>
             </div>
 
             <!-- Index Cards Grid -->
@@ -325,6 +332,10 @@
                                 <span class="text-slate-400">In Collection:</span>
                                 <span id="viewer-emoji-count" class="text-slate-200 font-bold">1 owned</span>
                             </div>
+                            <div class="pt-2 border-t border-slate-800 flex justify-between text-xs">
+                                <span class="text-slate-400">Pack Drop Odds:</span>
+                                <span id="viewer-emoji-odds" class="text-cyan-400 font-mono font-bold">Calculating...</span>
+                            </div>
                         </div>
                     </div>
 
@@ -339,6 +350,58 @@
 
             </div>
 
+        </div>
+    </div>
+
+    <!-- Odds & Drop Percentages Modal (All 100 Emojis) -->
+    <div id="odds-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 hidden">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-5xl h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/70">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">📊</span>
+                    <div>
+                        <h3 class="text-lg font-black text-white">Full Emoji Odds & Drop Percentages</h3>
+                        <p class="text-xs text-slate-400">Complete probability table for all 100 emojis across all booster pack tiers</p>
+                    </div>
+                </div>
+                <button id="close-odds-btn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-base font-black">✕</button>
+            </div>
+
+            <!-- Filter & Search Toolbar -->
+            <div class="px-6 py-3 bg-slate-950/40 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center space-x-2">
+                    <input type="text" id="odds-search-input" placeholder="Search emoji or name..." class="bg-slate-800 border border-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-400 text-white w-48 sm:w-64">
+                </div>
+                <!-- God Notice Pill -->
+                <div class="flex items-center space-x-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/40 text-xs font-bold text-yellow-300 animate-pulse">
+                    <span>⚡ God Class (👁️): 0.000001% drop rate (1 in 100 Million)</span>
+                </div>
+            </div>
+
+            <!-- Scrollable Table -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-6">
+                <div class="overflow-x-auto rounded-2xl border border-slate-800">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-950/90 text-slate-400 uppercase font-mono tracking-wider text-[11px] sticky top-0 border-b border-slate-800">
+                            <tr>
+                                <th class="p-3">#</th>
+                                <th class="p-3">Emoji</th>
+                                <th class="p-3">Name</th>
+                                <th class="p-3">Rarity</th>
+                                <th class="p-3">Bronze ($15)</th>
+                                <th class="p-3">Silver ($45)</th>
+                                <th class="p-3">Gold ($120)</th>
+                                <th class="p-3">Diamond ($320)</th>
+                                <th class="p-3">Cosmic ($750)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="odds-table-body" class="divide-y divide-slate-800/60 font-mono">
+                            <!-- Injected dynamically via game.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 

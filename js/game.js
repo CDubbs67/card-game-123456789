@@ -183,6 +183,7 @@ class EmojiGame {
             if (e.key === 'Escape') {
                 this.close3DViewer();
                 this.closeAchievements();
+                this.closeOddsModal();
                 if (this.currentPackOpening && this.currentPackOpening.revealedCount === this.currentPackOpening.cards.length) {
                     this.closePackModal();
                 }
@@ -227,6 +228,13 @@ class EmojiGame {
         // Achievements modal
         document.getElementById('open-achievements-btn')?.addEventListener('click', () => this.openAchievements());
         document.getElementById('close-achievements-btn')?.addEventListener('click', () => this.closeAchievements());
+
+        // Odds & Percentages modal
+        document.getElementById('open-odds-btn')?.addEventListener('click', () => this.openOddsModal());
+        document.getElementById('close-odds-btn')?.addEventListener('click', () => this.closeOddsModal());
+        document.getElementById('odds-search-input')?.addEventListener('input', (e) => {
+            this.renderOddsTable(e.target.value);
+        });
 
         // Reset game button
         document.getElementById('reset-game-btn')?.addEventListener('click', () => this.resetSave());
@@ -309,6 +317,21 @@ class EmojiGame {
         const cardCount = pack.cardsCount;
 
         for (let i = 0; i < cardCount; i++) {
+            // Check for 0.000001% God Class pull! (1 in 100,000,000 chance)
+            // 0.000001% = 0.00000001
+            if (Math.random() < 0.00000001) {
+                const god = window.EMOJI_DATABASE.find(e => e.rarity === 'god');
+                if (god) {
+                    cards.push({
+                        emojiData: god,
+                        foil: 'glitch', // God is born with cosmic glitch aura
+                        isRevealed: false,
+                        isNew: !this.hasEmoji(god.id)
+                    });
+                    continue;
+                }
+            }
+
             let rarity = null;
 
             // Check guarantees for the last card
@@ -770,6 +793,25 @@ class EmojiGame {
         document.getElementById('viewer-emoji-val').textContent = `$${calcVal}`;
         document.getElementById('viewer-emoji-count').textContent = `${count} owned`;
 
+        // Update Odds
+        const odds = window.calculateEmojiDropChance(emojiData.id);
+        const oddsEl = document.getElementById('viewer-emoji-odds');
+        if (oddsEl) {
+            if (emojiData.rarity === 'god') {
+                oddsEl.textContent = '0.000001% (All Packs)';
+                oddsEl.className = 'text-yellow-300 font-mono font-bold animate-pulse';
+            } else {
+                const parts = [];
+                if (odds.bronze > 0) parts.push(`Bronze ${odds.bronze.toFixed(1)}%`);
+                if (odds.silver > 0) parts.push(`Silver ${odds.silver.toFixed(1)}%`);
+                if (odds.gold > 0) parts.push(`Gold ${odds.gold.toFixed(1)}%`);
+                if (odds.diamond > 0) parts.push(`Diamond ${odds.diamond.toFixed(1)}%`);
+                if (odds.cosmic > 0) parts.push(`Cosmic ${odds.cosmic.toFixed(1)}%`);
+                oddsEl.textContent = parts.slice(0, 2).join(' • ');
+                oddsEl.className = 'text-cyan-400 font-mono font-bold';
+            }
+        }
+
         // Update Sell Button
         const sellBtn = document.getElementById('viewer-sell-btn');
         if (sellBtn) {
@@ -848,6 +890,64 @@ class EmojiGame {
 
     closeAchievements() {
         this.dom.achievementsModal?.classList.add('hidden');
+    }
+
+    openOddsModal() {
+        const modal = document.getElementById('odds-modal');
+        if (!modal) return;
+        this.renderOddsTable('');
+        modal.classList.remove('hidden');
+    }
+
+    closeOddsModal() {
+        document.getElementById('odds-modal')?.classList.add('hidden');
+    }
+
+    renderOddsTable(search = '') {
+        const tbody = document.getElementById('odds-table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        const q = search.toLowerCase().trim();
+        let list = window.EMOJI_DATABASE;
+        if (q) {
+            list = list.filter(e => e.name.toLowerCase().includes(q) || e.emoji.includes(q) || e.rarity.toLowerCase().includes(q));
+        }
+
+        list.forEach((emoji, idx) => {
+            const odds = window.calculateEmojiDropChance(emoji.id);
+            const rCfg = window.RARITY_CONFIG[emoji.rarity];
+            const isGod = emoji.rarity === 'god';
+            const tr = document.createElement('tr');
+            tr.className = isGod 
+                ? 'bg-gradient-to-r from-amber-950/40 via-purple-950/40 to-slate-900 border-2 border-yellow-400/60 font-bold text-yellow-200 animate-pulse' 
+                : 'hover:bg-slate-800/40 transition-colors';
+
+            tr.innerHTML = `
+                <td class="p-3 text-slate-500">#${idx + 1}</td>
+                <td class="p-3 text-2xl">${emoji.emoji}</td>
+                <td class="p-3 font-bold text-white">${emoji.name}</td>
+                <td class="p-3">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] uppercase font-black ${rCfg.badgeBg} ${rCfg.textColor}">
+                        ${rCfg.name}
+                    </span>
+                </td>
+                <td class="p-3 ${isGod ? 'text-yellow-300 font-black' : odds.bronze > 0 ? 'text-slate-300' : 'text-slate-600'}">${isGod ? '0.000001%' : odds.bronze > 0 ? odds.bronze.toFixed(3) + '%' : '—'}</td>
+                <td class="p-3 ${isGod ? 'text-yellow-300 font-black' : odds.silver > 0 ? 'text-slate-300' : 'text-slate-600'}">${isGod ? '0.000001%' : odds.silver > 0 ? odds.silver.toFixed(3) + '%' : '—'}</td>
+                <td class="p-3 ${isGod ? 'text-yellow-300 font-black' : odds.gold > 0 ? 'text-amber-300' : 'text-slate-600'}">${isGod ? '0.000001%' : odds.gold > 0 ? odds.gold.toFixed(3) + '%' : '—'}</td>
+                <td class="p-3 ${isGod ? 'text-yellow-300 font-black' : odds.diamond > 0 ? 'text-cyan-300' : 'text-slate-600'}">${isGod ? '0.000001%' : odds.diamond > 0 ? odds.diamond.toFixed(3) + '%' : '—'}</td>
+                <td class="p-3 ${isGod ? 'text-yellow-300 font-black' : odds.cosmic > 0 ? 'text-pink-300' : 'text-slate-600'}">${isGod ? '0.000001%' : odds.cosmic > 0 ? odds.cosmic.toFixed(3) + '%' : '—'}</td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    getPrimaryOddsString(emojiId) {
+        const odds = window.calculateEmojiDropChance(emojiId);
+        if (odds.isGod) return '0.000001%';
+        const maxPct = Math.max(odds.bronze || 0, odds.silver || 0, odds.gold || 0, odds.diamond || 0, odds.cosmic || 0);
+        return `${maxPct.toFixed(2)}%`;
     }
 
     renderAchievementsBadge() {
@@ -1011,6 +1111,10 @@ class EmojiGame {
                         </div>
                         <h4 class="text-sm font-bold text-white mt-3 truncate">${emojiData.name}</h4>
                         <p class="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-tight">"${emojiData.desc}"</p>
+                        ${emojiData.rarity === 'god' 
+                            ? `<div class="mt-2 text-[10px] bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 rounded-full px-2 py-0.5 font-bold animate-pulse">Odds: 0.000001%</div>`
+                            : `<div class="mt-2 text-[10px] bg-slate-900/80 text-cyan-400 rounded-full px-2 py-0.5 font-mono">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
+                        }
                     </div>
 
                     <div class="pt-2 border-t border-slate-700/60 flex items-center justify-between text-xs">
@@ -1040,8 +1144,12 @@ class EmojiGame {
                         <div class="text-5xl filter grayscale contrast-200 brightness-0 opacity-20">
                             ❓
                         </div>
-                        <h4 class="text-sm font-bold text-slate-500 mt-3">???</h4>
+                        <h4 class="text-sm font-bold text-slate-500 mt-3">${emojiData.rarity === 'god' ? 'THE GOD EMOJI' : '???'}</h4>
                         <p class="text-[11px] text-slate-600 mt-1">Open packs to unlock</p>
+                        ${emojiData.rarity === 'god'
+                            ? `<div class="mt-2 text-[10px] bg-yellow-400/10 text-yellow-300 border border-yellow-500/30 rounded-full px-2 py-0.5 font-bold animate-pulse">Odds: 0.000001%</div>`
+                            : `<div class="mt-2 text-[10px] bg-slate-900/60 text-cyan-500 rounded-full px-2 py-0.5 font-mono">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
+                        }
                     </div>
 
                     <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-600">

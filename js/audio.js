@@ -193,22 +193,24 @@ class SoundManager {
                 osc.start(now + i * 0.07);
                 osc.stop(now + i * 0.07 + 0.7);
             });
-        } else if (rarity === 'mythic') {
-            // Celestial cosmic shimmer
-            const chords = [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51, 1567.98];
+        } else if (rarity === 'mythic' || rarity === 'god') {
+            // Celestial cosmic shimmer / Godly transcendence
+            const chords = rarity === 'god' 
+                ? [440, 554.37, 659.25, 880, 1108.73, 1318.51, 1760, 2217.46]
+                : [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51, 1567.98];
             chords.forEach((f, i) => {
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(f, now + i * 0.06);
+                osc.type = rarity === 'god' ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(f, now + i * 0.05);
 
-                gain.gain.setValueAtTime(this.volume * 0.25, now + i * 0.06);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 1.2);
+                gain.gain.setValueAtTime(this.volume * (rarity === 'god' ? 0.35 : 0.25), now + i * 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + (rarity === 'god' ? 2.0 : 1.2));
 
                 osc.connect(gain);
                 gain.connect(this.ctx.destination);
-                osc.start(now + i * 0.06);
-                osc.stop(now + i * 0.06 + 1.2);
+                osc.start(now + i * 0.05);
+                osc.stop(now + i * 0.05 + (rarity === 'god' ? 2.0 : 1.2));
             });
         }
     }
