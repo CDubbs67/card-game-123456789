@@ -1,4 +1,4 @@
-// Emoji Collection & Pack Catalog
+// Monster Collection & Pack Catalog
 const RARITY_CONFIG = {
     common: {
         name: 'Common',
@@ -86,122 +86,121 @@ const FOIL_CONFIG = {
     glitch: { name: 'Prismatic Glitch', multiplier: 5.0, chance: 0.01, glow: 'ring-2 ring-pink-500 shadow-pink-500/80 animate-pulse' }
 };
 
-// EXACTLY 100 UNIQUE EMOJIS:
-// 25 Commons + 25 Uncommons + 20 Rares + 15 Epics + 10 Legendaries + 4 Mythics + 1 God = 100 TOTAL
+// 100 UNIQUE MONSTERS: 99 FROM USER IMAGE + 1 GOD CLASS (AWAITING SEPARATE PIC)
 const EMOJI_DATABASE = [
-    // --- 25 COMMONS ---
-    { id: 'c1', emoji: '😀', name: 'Happy Face', rarity: 'common', value: 3, desc: 'A timeless beacon of everyday cheer and modest joy.' },
-    { id: 'c2', emoji: '🐱', name: 'Whiskers Cat', rarity: 'common', value: 4, desc: 'Soft purrs and occasional kitchen table knockovers.' },
-    { id: 'c3', emoji: '🍎', name: 'Crisp Apple', rarity: 'common', value: 3, desc: 'Fresh from the orchard. Keeps doctors at bay.' },
-    { id: 'c4', emoji: '⚽', name: 'Soccer Ball', rarity: 'common', value: 4, desc: 'Classic black and white pentagonal leather.' },
-    { id: 'c5', emoji: '🚗', name: 'Red Sedan', rarity: 'common', value: 5, desc: 'Reliable 4-cylinder commuter vehicle.' },
-    { id: 'c6', emoji: '🌲', name: 'Pine Tree', rarity: 'common', value: 3, desc: 'Smells of resin and crisp northern pine needles.' },
-    { id: 'c7', emoji: '🍕', name: 'Pepperoni Slice', rarity: 'common', value: 4, desc: 'Stringy mozzarella stretching with pure bliss.' },
-    { id: 'c8', emoji: '🎈', name: 'Red Balloon', rarity: 'common', value: 3, desc: 'Drifting gently upwards into the summer breeze.' },
-    { id: 'c9', emoji: '☕', name: 'Steaming Mug', rarity: 'common', value: 4, desc: 'The sacred morning elixir that powers the mind.' },
-    { id: 'c10', emoji: '🐶', name: 'Puppy Dog', rarity: 'common', value: 5, desc: 'Tail wagging at maximum frequency.' },
-    { id: 'c11', emoji: '🍞', name: 'Warm Toast', rarity: 'common', value: 3, desc: 'Golden crust with a melting dollop of butter.' },
-    { id: 'c12', emoji: '🚲', name: 'Classic Bike', rarity: 'common', value: 4, desc: 'Pedal-powered wind in your hair.' },
-    { id: 'c13', emoji: '🐸', name: 'Ribbit Frog', rarity: 'common', value: 4, desc: 'Patiently waiting upon a tranquil lily pad.' },
-    { id: 'c14', emoji: '🌮', name: 'Crunchy Taco', rarity: 'common', value: 4, desc: 'Packed with seasoned beef and pico de gallo.' },
-    { id: 'c15', emoji: '🍩', name: 'Glazed Donut', rarity: 'common', value: 4, desc: 'Sweet pink frosting sprinkled with perfection.' },
-    { id: 'c16', emoji: '🍌', name: 'Ripe Banana', rarity: 'common', value: 3, desc: 'High potassium curve with easy peel packaging.' },
-    { id: 'c17', emoji: '🏀', name: 'Basketball', rarity: 'common', value: 4, desc: 'Bouncing rhythmically on smooth asphalt.' },
-    { id: 'c18', emoji: '🍉', name: 'Watermelon', rarity: 'common', value: 3, desc: 'Cool summer hydration packed with black seeds.' },
-    { id: 'c19', emoji: '🍓', name: 'Sweet Berry', rarity: 'common', value: 4, desc: 'Sun-ripened red goodness covered in tiny seeds.' },
-    { id: 'c20', emoji: '🐥', name: 'Baby Chick', rarity: 'common', value: 4, desc: 'Yellow fluff freshly hatched in the morning coop.' },
-    { id: 'c21', emoji: '🧀', name: 'Swiss Cheese', rarity: 'common', value: 3, desc: 'Aged wedge with unmistakable holey pockets.' },
-    { id: 'c22', emoji: '🍦', name: 'Soft Ice Cream', rarity: 'common', value: 4, desc: 'Swirled dairy soft-serve perched on a wafer cone.' },
-    { id: 'c23', emoji: '🍪', name: 'Choc Chip Cookie', rarity: 'common', value: 4, desc: 'Still warm from the oven with gooey chocolate morsels.' },
-    { id: 'c24', emoji: '🐼', name: 'Lazy Panda', rarity: 'common', value: 5, desc: 'Chewing sweet bamboo without a single care in the world.' },
-    { id: 'c25', emoji: '🥕', name: 'Garden Carrot', rarity: 'common', value: 3, desc: 'Crunchy orange root straight from moist garden soil.' },
+    // --- 25 COMMONS (Monsters 1-25) ---
+    { id: 'c1', image: 'assets/monsters/monster_1.png', name: 'Crimson Fiend', rarity: 'common', value: 3, desc: 'A savage horned imp prowling the brimstone ridges.' },
+    { id: 'c2', image: 'assets/monsters/monster_2.png', name: 'Granite Golem', rarity: 'common', value: 4, desc: 'Heavy animated stone animated by forgotten earth runes.' },
+    { id: 'c3', image: 'assets/monsters/monster_3.png', name: 'Tentacle Eye', rarity: 'common', value: 4, desc: 'A floating beholder with writhing purple appendages.' },
+    { id: 'c4', image: 'assets/monsters/monster_4.png', name: 'Acid Slime', rarity: 'common', value: 3, desc: 'A three-eyed gelatinous mass melting dungeon floors.' },
+    { id: 'c5', image: 'assets/monsters/monster_5.png', name: 'Shadow Stalker', rarity: 'common', value: 4, desc: 'A dark wraith with razor talons stalking moonlit ruins.' },
+    { id: 'c6', image: 'assets/monsters/monster_6.png', name: 'Frost Titan', rarity: 'common', value: 5, desc: 'Chilled glacial bruiser from the northern glaciers.' },
+    { id: 'c7', image: 'assets/monsters/monster_7.png', name: 'Molten Colossus', rarity: 'common', value: 5, desc: 'Hardened basalt shielding a core of pure magma.' },
+    { id: 'c8', image: 'assets/monsters/monster_8.png', name: 'Necro Drake', rarity: 'common', value: 4, desc: 'A skeletal dragon reanimated by necromantic sorcery.' },
+    { id: 'c9', image: 'assets/monsters/monster_9.png', name: 'Abyssal Cephalopod', rarity: 'common', value: 4, desc: 'Deep sea intellect lurking beneath crushing pressures.' },
+    { id: 'c10', image: 'assets/monsters/monster_10.png', name: 'Cave Goblin', rarity: 'common', value: 3, desc: 'Spiky green scavenger armed with crude bone daggers.' },
+    { id: 'c11', image: 'assets/monsters/monster_11.png', name: 'Shadow Werewolf', rarity: 'common', value: 5, desc: 'Cursed beast howling under a crimson blood moon.' },
+    { id: 'c12', image: 'assets/monsters/monster_12.png', name: 'Spore Spitter', rarity: 'common', value: 3, desc: 'A carnivorous fungal entity releasing toxic clouds.' },
+    { id: 'c13', image: 'assets/monsters/monster_13.png', name: 'Rune Knight', rarity: 'common', value: 4, desc: 'Armored vanguard wielding enchanted battle axes.' },
+    { id: 'c14', image: 'assets/monsters/monster_14.png', name: 'Wailing Specter', rarity: 'common', value: 4, desc: 'A floating phantom whose shrieks chill the mortal heart.' },
+    { id: 'c15', image: 'assets/monsters/monster_15.png', name: 'Dungeon Minotaur', rarity: 'common', value: 5, desc: 'A horned brute stomping through underground labyrinths.' },
+    { id: 'c16', image: 'assets/monsters/monster_16.png', name: 'Amethyst Behemoth', rarity: 'common', value: 4, desc: 'Crystalline beast absorbing arcane ambient energies.' },
+    { id: 'c17', image: 'assets/monsters/monster_17.png', name: 'Ocular Terror', rarity: 'common', value: 4, desc: 'A giant bloodshot eye radiating telepathic dread.' },
+    { id: 'c18', image: 'assets/monsters/monster_18.png', name: 'Vile Man-Eater', rarity: 'common', value: 3, desc: 'Jungle plant with snapping jaws and acidic vines.' },
+    { id: 'c19', image: 'assets/monsters/monster_19.png', name: 'Cyber Mecha', rarity: 'common', value: 5, desc: 'Futuristic automaton powered by glowing plasma cells.' },
+    { id: 'c20', image: 'assets/monsters/monster_20.png', name: 'Dune Crawler', rarity: 'common', value: 4, desc: 'Armored desert predator burrowing beneath shifting sand.' },
+    { id: 'c21', image: 'assets/monsters/monster_21.png', name: 'Azure Ooze', rarity: 'common', value: 3, desc: 'A bouncy cobalt slime with surprisingly high defense.' },
+    { id: 'c22', image: 'assets/monsters/monster_22.png', name: 'Dread Reaper', rarity: 'common', value: 5, desc: 'Cloaked harbinger reaping souls with a rusted scythe.' },
+    { id: 'c23', image: 'assets/monsters/monster_23.png', name: 'Ironfang Arachnid', rarity: 'common', value: 4, desc: 'Eight-legged hunter spinning razor-sharp steel webs.' },
+    { id: 'c24', image: 'assets/monsters/monster_24.png', name: 'Nether Imp', rarity: 'common', value: 4, desc: 'Horned purple trickster flinging sulfurous sparks.' },
+    { id: 'c25', image: 'assets/monsters/monster_25.png', name: 'Tidal Sharkfang', rarity: 'common', value: 4, desc: 'Bipedal shark warrior dominating coastal shallows.' },
 
-    // --- 25 UNCOMMONS ---
-    { id: 'u1', emoji: '🦊', name: 'Wild Fox', rarity: 'uncommon', value: 12, desc: 'Clever rust-coated scout of the moonlit forest.' },
-    { id: 'u2', emoji: '🚀', name: 'Rocketship', rarity: 'uncommon', value: 15, desc: 'Piercing the stratosphere toward the cosmos.' },
-    { id: 'u3', emoji: '🎸', name: 'Electric Guitar', rarity: 'uncommon', value: 14, desc: 'Blasting distorted riffs through cranked amplifiers.' },
-    { id: 'u4', emoji: '🍣', name: 'Salmon Nigiri', rarity: 'uncommon', value: 13, desc: 'Fresh Atlantic salmon over vinegared master rice.' },
-    { id: 'u5', emoji: '🎮', name: 'Gamepad', rarity: 'uncommon', value: 14, desc: 'Low input latency and tactile mechanical triggers.' },
-    { id: 'u6', emoji: '🦄', name: 'Unicorn', rarity: 'uncommon', value: 18, desc: 'Spiraled horn glowing with subtle meadow starlight.' },
-    { id: 'u7', emoji: '🌈', name: 'Double Rainbow', rarity: 'uncommon', value: 16, desc: 'Refracted prismatic spectrum across the sky.' },
-    { id: 'u8', emoji: '⚡', name: 'Thunderbolt', rarity: 'uncommon', value: 15, desc: 'One billion volts discharging in microseconds.' },
-    { id: 'u9', emoji: '🦁', name: 'Noble Lion', rarity: 'uncommon', value: 16, desc: 'Resplendent mane commanding the golden savannas.' },
-    { id: 'u10', emoji: '🔮', name: 'Crystal Ball', rarity: 'uncommon', value: 17, desc: 'Swirling mists hinting at forgotten futures.' },
-    { id: 'u11', emoji: '🍔', name: 'Double Burger', rarity: 'uncommon', value: 13, desc: 'Gourmet brioche bun dripping with secret sauce.' },
-    { id: 'u12', emoji: '🏄', name: 'Wave Rider', rarity: 'uncommon', value: 14, desc: 'Carving a barrel on the North Shore swell.' },
-    { id: 'u13', emoji: '🎨', name: 'Artist Palette', rarity: 'uncommon', value: 14, desc: 'Rich oil pigments ready to birth a masterpiece.' },
-    { id: 'u14', emoji: '🍿', name: 'Movie Popcorn', rarity: 'uncommon', value: 12, desc: 'Movie theatre butter salt exploding in crunchy bites.' },
-    { id: 'u15', emoji: '🔥', name: 'Blazing Campfire', rarity: 'uncommon', value: 15, desc: 'Cracking embers dancing beneath the midnight stars.' },
-    { id: 'u16', emoji: '🐬', name: 'Ocean Dolphin', rarity: 'uncommon', value: 16, desc: 'Leaping through cresting waves with acrobatic grace.' },
-    { id: 'u17', emoji: '🚁', name: 'Rescue Chopper', rarity: 'uncommon', value: 17, desc: 'Twin rotors spinning with aerodynamic precision.' },
-    { id: 'u18', emoji: '🏎️', name: 'Formula Racer', rarity: 'uncommon', value: 18, desc: 'Downforce aerodynamics cornering at 200 mph.' },
-    { id: 'u19', emoji: '💎', name: 'Polished Gem', rarity: 'uncommon', value: 19, desc: 'Cut with 58 facets to maximize internal refraction.' },
-    { id: 'u20', emoji: '🎳', name: 'Strike Bowling', rarity: 'uncommon', value: 13, desc: 'Polished urethane ball smashing ten wooden pins.' },
-    { id: 'u21', emoji: '🎯', name: 'Bulls Eye', rarity: 'uncommon', value: 15, desc: 'Steel tip arrow dead center in the red ring.' },
-    { id: 'u22', emoji: '🏹', name: 'Hunters Bow', rarity: 'uncommon', value: 16, desc: 'Yew wood flexed under high tension bowstring.' },
-    { id: 'u23', emoji: '⛵', name: 'Sea Sailboat', rarity: 'uncommon', value: 15, desc: 'Catching the coastal trade winds under full canvas.' },
-    { id: 'u24', emoji: '🧲', name: 'Neodymium Magnet', rarity: 'uncommon', value: 14, desc: 'Invisible magnetic flux pulling ferrous metals.' },
-    { id: 'u25', emoji: '🥊', name: 'Boxing Glove', rarity: 'uncommon', value: 14, desc: 'Heavy leather stitched for knockout combinations.' },
+    // --- 25 UNCOMMONS (Monsters 26-50) ---
+    { id: 'u1', image: 'assets/monsters/monster_26.png', name: 'Ancient Treant', rarity: 'uncommon', value: 14, desc: 'Elder bark protector awakening to purge forest intruders.' },
+    { id: 'u2', image: 'assets/monsters/monster_27.png', name: 'Blizzard Yeti', rarity: 'uncommon', value: 16, desc: 'Frostbitten snow giant sporting a dapper top hat.' },
+    { id: 'u3', image: 'assets/monsters/monster_28.png', name: 'Bonebreaker Troll', rarity: 'uncommon', value: 15, desc: 'Huge skull-masked brawler wielding brute strength.' },
+    { id: 'u4', image: 'assets/monsters/monster_29.png', name: 'Night Gargoyle', rarity: 'uncommon', value: 15, desc: 'Stone sentry taking flight when darkness blankets the spires.' },
+    { id: 'u5', image: 'assets/monsters/monster_30.png', name: 'Venomous Naga', rarity: 'uncommon', value: 16, desc: 'Serpent coiled ready to strike with lethal paralytic fangs.' },
+    { id: 'u6', image: 'assets/monsters/monster_31.png', name: 'Chaos Paladin', rarity: 'uncommon', value: 18, desc: 'Corrupted knight bearing the crest of the abyss.' },
+    { id: 'u7', image: 'assets/monsters/monster_32.png', name: 'Void Tesseract', rarity: 'uncommon', value: 17, desc: 'A floating purple cube bending spatial dimensions.' },
+    { id: 'u8', image: 'assets/monsters/monster_33.png', name: 'Blazing Phoenix', rarity: 'uncommon', value: 19, desc: 'Sunbird trailing incandescent flames across the skies.' },
+    { id: 'u9', image: 'assets/monsters/monster_34.png', name: 'Cave Ogre', rarity: 'uncommon', value: 14, desc: 'A thick-skinned club-wielding cavern dweller.' },
+    { id: 'u10', image: 'assets/monsters/monster_35.png', name: 'Obsidian Spider', rarity: 'uncommon', value: 15, desc: 'Armored arachnid reflecting dark violet hues.' },
+    { id: 'u11', image: 'assets/monsters/monster_36.png', name: 'Glacial Shard Golem', rarity: 'uncommon', value: 16, desc: 'Spiked crystalline frost pulsing with sub-zero aura.' },
+    { id: 'u12', image: 'assets/monsters/monster_37.png', name: 'Swamp Brute', rarity: 'uncommon', value: 13, desc: 'Covered in moss, creeping vines, and bog water.' },
+    { id: 'u13', image: 'assets/monsters/monster_38.png', name: 'Skeletal Hound', rarity: 'uncommon', value: 14, desc: 'Fierce boney beast gnashing jaws of ancient ivory.' },
+    { id: 'u14', image: 'assets/monsters/monster_39.png', name: 'Cinder Hulk', rarity: 'uncommon', value: 17, desc: 'Pounding the earth with fists of glowing magma.' },
+    { id: 'u15', image: 'assets/monsters/monster_40.png', name: 'Phantom Wraith', rarity: 'uncommon', value: 16, desc: 'A cyan apparition phasing through solid barriers.' },
+    { id: 'u16', image: 'assets/monsters/monster_41.png', name: 'Skeletal Warlord', rarity: 'uncommon', value: 17, desc: 'Crowned commander of a fallen undead legion.' },
+    { id: 'u17', image: 'assets/monsters/monster_42.png', name: 'Benthic Lurker', rarity: 'uncommon', value: 15, desc: 'Two-stalked eyes tracking prey through the trenches.' },
+    { id: 'u18', image: 'assets/monsters/monster_43.png', name: 'Infernal Berserker', rarity: 'uncommon', value: 18, desc: 'Red-skinned devil fueled by boundless battlefield fury.' },
+    { id: 'u19', image: 'assets/monsters/monster_44.png', name: 'Steel Sentry', rarity: 'uncommon', value: 16, desc: 'Sleek chrome automaton guarding ancient vaults.' },
+    { id: 'u20', image: 'assets/monsters/monster_45.png', name: 'Toxoid Spore', rarity: 'uncommon', value: 13, desc: 'Volatile purple sphere primed to burst on contact.' },
+    { id: 'u21', image: 'assets/monsters/monster_46.png', name: 'Arctic Yeti', rarity: 'uncommon', value: 15, desc: 'Ferocious white furred titan of the frozen peaks.' },
+    { id: 'u22', image: 'assets/monsters/monster_47.png', name: 'Voidblade Knight', rarity: 'uncommon', value: 18, desc: 'Wields a shimmering blade forged of pure dark matter.' },
+    { id: 'u23', image: 'assets/monsters/monster_48.png', name: 'Plague Abomination', rarity: 'uncommon', value: 15, desc: 'A bloated toxic horror oozing pestilence.' },
+    { id: 'u24', image: 'assets/monsters/monster_49.png', name: 'Diamond Golem', rarity: 'uncommon', value: 19, desc: 'Facets of crystalline blue diamond deflecting magic.' },
+    { id: 'u25', image: 'assets/monsters/monster_50.png', name: 'Shadow Bat Demon', rarity: 'uncommon', value: 14, desc: 'Winged imp swooping from subterranean cavern ceilings.' },
 
-    // --- 20 RARES ---
-    { id: 'r1', emoji: '🐉', name: 'Emerald Dragon', rarity: 'rare', value: 35, desc: 'Scales forged from jade, exhaling verdant flame.' },
-    { id: 'r2', emoji: '🌋', name: 'Caldera Eruption', rarity: 'rare', value: 38, desc: 'Molten magma surging from the Earths deep mantle.' },
-    { id: 'r3', emoji: '🛸', name: 'Star Voyager UFO', rarity: 'rare', value: 42, desc: 'Silent antigravity craft bending gravitational fields.' },
-    { id: 'r4', emoji: '👾', name: '8-Bit Invader', rarity: 'rare', value: 36, desc: 'A nostalgic retro warrior from the arcade golden age.' },
-    { id: 'r5', emoji: '👑', name: 'Monarch Crown', rarity: 'rare', value: 45, desc: 'Studded with cabochon rubies and velvet trim.' },
-    { id: 'r6', emoji: '🎭', name: 'Drama Masks', rarity: 'rare', value: 34, desc: 'Tragedy and Comedy woven into an eternal performance.' },
-    { id: 'r7', emoji: '🧬', name: 'Double Helix', rarity: 'rare', value: 40, desc: 'The fundamental architectural blueprint of biological life.' },
-    { id: 'r8', emoji: '🏆', name: 'Champions Cup', rarity: 'rare', value: 44, desc: 'Heavy polished brass engraved with legendary names.' },
-    { id: 'r9', emoji: '🪐', name: 'Ringed Saturn', rarity: 'rare', value: 42, desc: 'Magnificent icy rings spinning in silent celestial ballet.' },
-    { id: 'r10', emoji: '🤖', name: 'Cybernetic Android', rarity: 'rare', value: 39, desc: 'Sentient neural network encased in titanium chassis.' },
-    { id: 'r11', emoji: '🗡️', name: 'Rune Blade', rarity: 'rare', value: 40, desc: 'Forged in dragonfire with glowing ancient glyphs.' },
-    { id: 'r12', emoji: '🧿', name: 'Nazar Ward', rarity: 'rare', value: 35, desc: 'Deep cobalt glass warding off misfortune and envy.' },
-    { id: 'r13', emoji: '🐙', name: 'Abyssal Kraken', rarity: 'rare', value: 42, desc: 'Tentacled titan lurking in the midnight sea trench.' },
-    { id: 'r14', emoji: '🏰', name: 'Cloud Fortress', rarity: 'rare', value: 45, desc: 'Soaring spires perched atop perpetual thunderheads.' },
-    { id: 'r15', emoji: '🦂', name: 'Desert Scorpion', rarity: 'rare', value: 38, desc: 'Chitinous armor armed with lethal venomous stinger.' },
-    { id: 'r16', emoji: '🦅', name: 'Sky Gryphon', rarity: 'rare', value: 44, desc: 'Razor talons diving at terminal velocity from the peaks.' },
-    { id: 'r17', emoji: '⚓', name: 'Leviathans Anchor', rarity: 'rare', value: 36, desc: 'Encrusted with barnacles from the Marianas floor.' },
-    { id: 'r18', emoji: '🧪', name: 'Alchemical Elixir', rarity: 'rare', value: 39, desc: 'Bubbling phosphor that transmutes lead into gold.' },
-    { id: 'r19', emoji: '🪓', name: 'Berserker Battleaxe', rarity: 'rare', value: 41, desc: 'Double-bitted steel that split northern shields.' },
-    { id: 'r20', emoji: '🧭', name: 'Cosmic Compass', rarity: 'rare', value: 43, desc: 'Its enchanted needle points directly toward destiny.' },
+    // --- 20 RARES (Monsters 51-70) ---
+    { id: 'r1', image: 'assets/monsters/monster_51.png', name: 'Cursed Pharaoh', rarity: 'rare', value: 36, desc: 'Mummified ruler awakened to exact ancient desert curses.' },
+    { id: 'r2', image: 'assets/monsters/monster_52.png', name: 'Earthfire Golem', rarity: 'rare', value: 40, desc: 'A tectonic behemoth channeling the Earths fiery mantle.' },
+    { id: 'r3', image: 'assets/monsters/monster_53.png', name: 'Astral Spectre', rarity: 'rare', value: 38, desc: 'Ghostly entity drifting between parallel astral planes.' },
+    { id: 'r4', image: 'assets/monsters/monster_54.png', name: 'Spikefang Basilisk', rarity: 'rare', value: 39, desc: 'Armored reptilian monster whose gaze turns flesh to stone.' },
+    { id: 'r5', image: 'assets/monsters/monster_55.png', name: 'Cyclopean Octo', rarity: 'rare', value: 37, desc: 'Pink tentacled eye beast commanding underwater currents.' },
+    { id: 'r6', image: 'assets/monsters/monster_56.png', name: 'Undead Gladiator', rarity: 'rare', value: 41, desc: 'Eternal arena champion refusing to yield to death.' },
+    { id: 'r7', image: 'assets/monsters/monster_57.png', name: 'Umbral Hound', rarity: 'rare', value: 38, desc: 'A dark wolf dissolving into midnight shadows at will.' },
+    { id: 'r8', image: 'assets/monsters/monster_58.png', name: 'Toxic Elemental', rarity: 'rare', value: 36, desc: 'A surging vortex of bubbling acidic slime.' },
+    { id: 'r9', image: 'assets/monsters/monster_59.png', name: 'Grave Brawler', rarity: 'rare', value: 42, desc: 'Bone-plated titan smashing crypt walls into dust.' },
+    { id: 'r10', image: 'assets/monsters/monster_60.png', name: 'Tsunami Kraken', rarity: 'rare', value: 44, desc: 'Commands devastating tidal waves and whirlpools.' },
+    { id: 'r11', image: 'assets/monsters/monster_61.png', name: 'Bloodhorn Ravager', rarity: 'rare', value: 43, desc: 'Fiendish demon charging with reinforced spiked horns.' },
+    { id: 'r12', image: 'assets/monsters/monster_62.png', name: 'Scrap Mech Spider', rarity: 'rare', value: 39, desc: 'Self-repairing robotic spider assembled from war wrecks.' },
+    { id: 'r13', image: 'assets/monsters/monster_63.png', name: 'Lava Juggernaut', rarity: 'rare', value: 45, desc: 'Molten rock armor impervious to mundane blade attacks.' },
+    { id: 'r14', image: 'assets/monsters/monster_64.png', name: 'Aquatic Wyvern', rarity: 'rare', value: 42, desc: 'Winged sea dragon skimming storm-tossed ocean swells.' },
+    { id: 'r15', image: 'assets/monsters/monster_65.png', name: 'Rubble Smasher', rarity: 'rare', value: 38, desc: 'Earth elemental hurling boulders with devastating aim.' },
+    { id: 'r16', image: 'assets/monsters/monster_66.png', name: 'Venom Weaver', rarity: 'rare', value: 40, desc: 'Spins purple silk laden with neurotoxic venom.' },
+    { id: 'r17', image: 'assets/monsters/monster_67.png', name: 'Monocle Cyclops', rarity: 'rare', value: 41, desc: 'One-eyed emerald giant with earth-shattering footfalls.' },
+    { id: 'r18', image: 'assets/monsters/monster_68.png', name: 'Nether Necromancer', rarity: 'rare', value: 44, desc: 'Robed summoner calling forth ghastly spirits of the damned.' },
+    { id: 'r19', image: 'assets/monsters/monster_69.png', name: 'Hellgate Guard', rarity: 'rare', value: 43, desc: 'Armed sentry stationed at the threshold of the underworld.' },
+    { id: 'r20', image: 'assets/monsters/monster_70.png', name: 'Poltergeist', rarity: 'rare', value: 35, desc: 'Restless spirit tossing furniture and howling in abandoned halls.' },
 
-    // --- 15 EPICS ---
-    { id: 'e1', emoji: '🧙‍♂️', name: 'Grand Archmage', rarity: 'epic', value: 110, desc: 'Master of arcane geometry and chronomantic paradoxes.' },
-    { id: 'e2', emoji: '🌌', name: 'Spiral Galaxy', rarity: 'epic', value: 125, desc: 'Trillions of stellar nurseries swirling in cosmic harmony.' },
-    { id: 'e3', emoji: '🔥', name: 'Solar Phoenix', rarity: 'epic', value: 130, desc: 'Reborn from incandescent embers every ten thousand years.' },
-    { id: 'e4', emoji: '🔱', name: 'Ocean Trident', rarity: 'epic', value: 115, desc: 'Commands tides, rogue waves, and oceanic vortexes.' },
-    { id: 'e5', emoji: '🛡️', name: 'Aegis Shield', rarity: 'epic', value: 105, desc: 'Impenetrable barrier imbued with gorgon petrification.' },
-    { id: 'e6', emoji: '🌠', name: 'Shooting Star', rarity: 'epic', value: 120, desc: 'A burning comet fragment carrying millions of wishes.' },
-    { id: 'e7', emoji: '🧛', name: 'Vampire Lord', rarity: 'epic', value: 115, desc: 'Immortal sovereign cloaked in midnight velvet.' },
-    { id: 'e8', emoji: '⏳', name: 'Hourglass of Aeons', rarity: 'epic', value: 125, desc: 'Golden sands flowing backward through shattered timelines.' },
-    { id: 'e9', emoji: '☄️', name: 'Doomsday Comet', rarity: 'epic', value: 135, desc: 'Trailing frozen cyan methane across deep interstellar void.' },
-    { id: 'e10', emoji: '💎', name: 'Heart of the Mountain', rarity: 'epic', value: 140, desc: 'Flawless 5,000-carat blue diamond resonating with pure frequency.' },
-    { id: 'e11', emoji: '🧝‍♀️', name: 'Astral Elf Priestess', rarity: 'epic', value: 120, desc: 'Weaving starlight threads into divine protective wards.' },
-    { id: 'e12', emoji: '🐺', name: 'Fenrir Direwolf', rarity: 'epic', value: 125, desc: 'Fabled frost beast prophesied to swallow the northern sun.' },
-    { id: 'e13', emoji: '🪞', name: 'Mirror of Souls', rarity: 'epic', value: 110, desc: 'Shows true karmic form across past and future incarnations.' },
-    { id: 'e14', emoji: '⛩️', name: 'Shrine of the Kami', rarity: 'epic', value: 115, desc: 'Sacred scarlet portal bridging mortal soil and spirit realm.' },
-    { id: 'e15', emoji: '🪽', name: 'Seraphim Wings', rarity: 'epic', value: 130, desc: 'Six incandescent wings vibrating with heavenly harmony.' },
+    // --- 15 EPICS (Monsters 71-85) ---
+    { id: 'e1', image: 'assets/monsters/monster_71.png', name: 'Dune Stalker', rarity: 'epic', value: 110, desc: 'Multi-legged desert hunter ambushing from deep sand dunes.' },
+    { id: 'e2', image: 'assets/monsters/monster_72.png', name: 'Bramble Tendril', rarity: 'epic', value: 115, desc: 'Enchanted forest hydra of living thorned roots and vines.' },
+    { id: 'e3', image: 'assets/monsters/monster_73.png', name: 'Crimson Wyrm', rarity: 'epic', value: 130, desc: 'Serpentine fire dragon breathing incandescent flames.' },
+    { id: 'e4', image: 'assets/monsters/monster_74.png', name: 'Icecap Brawler', rarity: 'epic', value: 120, desc: 'Massive glacial beast carving out ice caverns with bare claws.' },
+    { id: 'e5', image: 'assets/monsters/monster_75.png', name: 'Gravekeeper Lord', rarity: 'epic', value: 125, desc: 'Keeper of ancient royal mausoleums and forbidden relics.' },
+    { id: 'e6', image: 'assets/monsters/monster_76.png', name: 'Armored Gorilloid', rarity: 'epic', value: 115, desc: 'Cyber-reinforced primal ape with hydraulic punching power.' },
+    { id: 'e7', image: 'assets/monsters/monster_77.png', name: 'Void Overseer', rarity: 'epic', value: 135, desc: 'Tentacled cosmic watcher peering through the fabric of reality.' },
+    { id: 'e8', image: 'assets/monsters/monster_78.png', name: 'Forest Ogre Warlord', rarity: 'epic', value: 120, desc: 'Chieftain of the deep woodlands wielding an uprooted tree trunk.' },
+    { id: 'e9', image: 'assets/monsters/monster_79.png', name: 'Solar Wisp Golem', rarity: 'epic', value: 125, desc: 'Radiant creature of condensed solar plasma and white heat.' },
+    { id: 'e10', image: 'assets/monsters/monster_80.png', name: 'Bone Mecha', rarity: 'epic', value: 130, desc: 'Unnatural fusion of mechanical hydraulics and ancient fossil bone.' },
+    { id: 'e11', image: 'assets/monsters/monster_81.png', name: 'Riptide Shark', rarity: 'epic', value: 120, desc: 'Apex oceanic predator infused with maelstrom enchantments.' },
+    { id: 'e12', image: 'assets/monsters/monster_82.png', name: 'Muckstrider', rarity: 'epic', value: 110, desc: 'Towering swamp entity stalking across marsh waters undetected.' },
+    { id: 'e13', image: 'assets/monsters/monster_83.png', name: 'Carapace Crab', rarity: 'epic', value: 125, desc: 'Armored red crustacean crushing boulder rocks like twigs.' },
+    { id: 'e14', image: 'assets/monsters/monster_84.png', name: 'Dracolich', rarity: 'epic', value: 140, desc: 'Immortal undead wyrm whose hollow ribs glow with necrotic frost.' },
+    { id: 'e15', image: 'assets/monsters/monster_85.png', name: 'Midnight Demon', rarity: 'epic', value: 135, desc: 'Shadow assassin striking from the darkness without a sound.' },
 
-    // --- 10 LEGENDARIES ---
-    { id: 'l1', emoji: '🐲', name: 'Imperial Wyrm', rarity: 'legendary', value: 350, desc: 'Ancient serpent god whose breath births mountain ranges.' },
-    { id: 'l2', emoji: '🌟', name: 'Supernova Spark', rarity: 'legendary', value: 380, desc: 'The explosive flash that synthesizes all heavy elements in the universe.' },
-    { id: 'l3', emoji: '💫', name: 'Hyperdrive Warp', rarity: 'legendary', value: 360, desc: 'Bends space-time into a singular point of instantaneous travel.' },
-    { id: 'l4', emoji: '🦚', name: 'Prismatic Sovereign', rarity: 'legendary', value: 375, desc: 'Eyes of Argus glowing across iridescent holographic feathers.' },
-    { id: 'l5', emoji: '💥', name: 'The Big Bang', rarity: 'legendary', value: 450, desc: 'T=0. Space, time, and matter erupting into existence.' },
-    { id: 'l6', emoji: '⚡', name: 'Zeus Thunderforge', rarity: 'legendary', value: 400, desc: 'Master lightning bolts forged by Cyclopes deep beneath Olympus.' },
-    { id: 'l7', emoji: '🕊️', name: 'Genesis Dove', rarity: 'legendary', value: 370, desc: 'Bore the olive branch of cosmic peace over primeval floods.' },
-    { id: 'l8', emoji: '🔮', name: 'Chronos Orb', rarity: 'legendary', value: 410, desc: 'Contains the past, present, and future in a single crystalline shell.' },
-    { id: 'l9', emoji: '☀️', name: 'Helios Chariot', rarity: 'legendary', value: 420, desc: 'Golden solar carriage pulling the day star across the heavens.' },
-    { id: 'l10', emoji: '🌌', name: 'Singularity Vortex', rarity: 'legendary', value: 440, desc: 'Infinite density twisting the cosmic fabric beyond return.' },
+    // --- 10 LEGENDARIES (Monsters 86-95) ---
+    { id: 'l1', image: 'assets/monsters/monster_86.png', name: 'Toxic Sludge Colossus', rarity: 'legendary', value: 360, desc: 'A radioactive mountain of acidic slime dissolving all matter.' },
+    { id: 'l2', image: 'assets/monsters/monster_87.png', name: 'Void Crystal Titan', rarity: 'legendary', value: 380, desc: 'Sprouting cosmic amethyst shards that channel starfire.' },
+    { id: 'l3', image: 'assets/monsters/monster_88.png', name: 'Archdemon Brute', rarity: 'legendary', value: 400, desc: 'General of the infernal legions, clad in black spiked armor.' },
+    { id: 'l4', image: 'assets/monsters/monster_89.png', name: 'Spooky Sheet Phantom', rarity: 'legendary', value: 350, desc: 'Deceptively playful appearance masking terrifying spectral powers.' },
+    { id: 'l5', image: 'assets/monsters/monster_90.png', name: 'Obsidian Minotaur', rarity: 'legendary', value: 390, desc: 'Forged from black volcanic glass, guarding the central labyrinth.' },
+    { id: 'l6', image: 'assets/monsters/monster_91.png', name: 'Tide Leviathan', rarity: 'legendary', value: 420, desc: 'Ancient serpent of the deep ocean capable of sinking naval fleets.' },
+    { id: 'l7', image: 'assets/monsters/monster_92.png', name: 'Blight Core', rarity: 'legendary', value: 370, desc: 'Microscopic nightmare grown into a colossal bio-hazard monstrosity.' },
+    { id: 'l8', image: 'assets/monsters/monster_93.png', name: 'Demon Warlord', rarity: 'legendary', value: 430, desc: 'Winged prince of the underworld wielding apocalyptic hellfire.' },
+    { id: 'l9', image: 'assets/monsters/monster_94.png', name: 'Hydra Serpent', rarity: 'legendary', value: 440, desc: 'Three-headed draconic serpent whose severed heads multiply tenfold.' },
+    { id: 'l10', image: 'assets/monsters/monster_95.png', name: 'Blood Sovereign', rarity: 'legendary', value: 450, desc: 'Master of blood sorcery and crimson blades, undefeated in duel.' },
 
-    // --- 4 MYTHICS ---
-    { id: 'm1', emoji: '✨', name: 'Celestial Divinity', rarity: 'mythic', value: 1100, desc: 'Pure unadulterated divine starlight woven into mortal form.' },
-    { id: 'm2', emoji: '♾️', name: 'Eternal Ouroboros', rarity: 'mythic', value: 1350, desc: 'The infinite cycle of death, genesis, and eternal recurrence.' },
-    { id: 'm3', emoji: '🖤', name: 'Singularity Black Hole', rarity: 'mythic', value: 1600, desc: 'An event horizon beyond which physics, light, and time collapse.' },
-    { id: 'm4', emoji: '👑', name: 'Omnipresent Crown', rarity: 'mythic', value: 2000, desc: 'The final monarchic sigil granting absolute dominion over reality itself.' },
+    // --- 4 MYTHICS (Monsters 96-99) ---
+    { id: 'm1', image: 'assets/monsters/monster_96.png', name: 'Glacier Champion', rarity: 'mythic', value: 1100, desc: 'Primordial avatar of absolute zero, freezing entire continents in ice.' },
+    { id: 'm2', image: 'assets/monsters/monster_97.png', name: 'Cosmic Cthulhu', rarity: 'mythic', value: 1350, desc: 'Great Old One whose mere shadow induces irreversible cosmic madness.' },
+    { id: 'm3', image: 'assets/monsters/monster_98.png', name: 'Gargoyle Sovereign', rarity: 'mythic', value: 1600, desc: 'Ancient stone ruler perched above the pinnacle of the world.' },
+    { id: 'm4', image: 'assets/monsters/monster_99.png', name: 'Pyroclastic Wyrm', rarity: 'mythic', value: 2000, desc: 'Born within the planet core, exhaling continent-shattering volcanic cataclysms.' },
 
-    // --- 1 GOD CLASS (0.000001% DROP RATE!) ---
-    { id: 'g1', emoji: '👁️', name: 'THE PRIMORDIAL GOD', rarity: 'god', value: 100000, desc: 'The Alpha and Omega. Beyond time, space, and reality. The rarest entity in existence (0.000001% chance).' }
+    // --- 1 GOD CLASS (Monster 100) ---
+    { id: 'g1', image: 'assets/monsters/monster_100.png', name: 'OMNI-CHAOS DEITY', rarity: 'god', value: 250000, desc: 'The Supreme Omnipotent Deity. A composite primordial titan fusing fire, frost, acid, void, and draconic cosmic rage (0.000001% chance).' }
 ];
 
 // Pack Configurations
@@ -215,7 +214,7 @@ const PACK_CATALOG = [
         accentColor: '#b45309',
         borderGlow: 'hover:shadow-amber-700/50',
         badge: '🥉 Starter',
-        description: 'Contains 3 Emojis. Mostly Commons with a solid chance for Uncommons and lucky Rares.',
+        description: 'Contains 3 Cards. Mostly Commons with a solid chance for Uncommons and lucky Rares.',
         chances: {
             common: 0.70,
             uncommon: 0.24,
@@ -236,7 +235,7 @@ const PACK_CATALOG = [
         accentColor: '#94a3b8',
         borderGlow: 'hover:shadow-slate-400/50',
         badge: '🥈 Popular',
-        description: 'Contains 4 Emojis. Guaranteed at least 1 Uncommon or better! Boosted Rare rates.',
+        description: 'Contains 4 Cards. Guaranteed at least 1 Uncommon or better! Boosted Rare rates.',
         chances: {
             common: 0.45,
             uncommon: 0.40,
@@ -257,7 +256,7 @@ const PACK_CATALOG = [
         accentColor: '#eab308',
         borderGlow: 'hover:shadow-yellow-500/60',
         badge: '🥇 Recommended',
-        description: 'Contains 5 Emojis. Guaranteed 1+ Rare! High chance for Epics & Legendary drops.',
+        description: 'Contains 5 Cards. Guaranteed 1+ Rare! High chance for Epics & Legendary drops.',
         chances: {
             common: 0.25,
             uncommon: 0.45,
@@ -278,7 +277,7 @@ const PACK_CATALOG = [
         accentColor: '#06b6d4',
         borderGlow: 'hover:shadow-cyan-400/60',
         badge: '💎 VIP Diamond',
-        description: 'Contains 5 Emojis. Guaranteed 1+ Epic! Heavily boosted Legendary & Mythic odds.',
+        description: 'Contains 5 Cards. Guaranteed 1+ Epic! Heavily boosted Legendary & Mythic odds.',
         chances: {
             common: 0.05,
             uncommon: 0.30,
@@ -299,7 +298,7 @@ const PACK_CATALOG = [
         accentColor: '#ec4899',
         borderGlow: 'hover:shadow-pink-500/70',
         badge: '🌌 Cosmic Secret',
-        description: 'Contains 6 Emojis! Guaranteed 1+ Legendary! Maximum chances for Godly Mythic treasures.',
+        description: 'Contains 6 Cards! Guaranteed 1+ Legendary! Maximum chances for Godly Mythic treasures.',
         chances: {
             common: 0.00,
             uncommon: 0.10,
@@ -313,7 +312,7 @@ const PACK_CATALOG = [
     }
 ];
 
-// Helper to calculate exact drop percentages for any emoji
+// Helper to calculate exact drop percentages for any card
 function calculateEmojiDropChance(emojiId) {
     const emoji = EMOJI_DATABASE.find(e => e.id === emojiId);
     if (!emoji) return { bronze: 0, silver: 0, gold: 0, diamond: 0, cosmic: 0 };
@@ -335,7 +334,6 @@ function calculateEmojiDropChance(emojiId) {
     PACK_CATALOG.forEach(p => {
         const key = p.id.replace('pack_', '');
         const tierChance = p.chances[emoji.rarity] || 0;
-        // Chance per card = tierChance / count in tier * 100%
         result[key] = (tierChance / rarityCount) * 100;
     });
 
@@ -368,13 +366,13 @@ function generate100Achievements() {
         });
     });
 
-    // 13-25: Unique Emoji Discoveries (13)
+    // 13-25: Unique Card Discoveries (13)
     const uniqueTiers = [1, 5, 10, 15, 20, 25, 35, 50, 65, 75, 85, 95, 100];
     uniqueTiers.forEach((num, idx) => {
         list.push({
             id: `ach_unique_${num}`,
             title: num === 100 ? 'Ultimate Completionist' : `Index Curator ${idx + 1}`,
-            desc: `Discover ${num} unique emojis in your collection`,
+            desc: `Discover ${num} unique monster cards in your collection`,
             reward: num === 100 ? 5000 : 30 + num * 8,
             condition: (s) => countUnique(s) >= num
         });
@@ -385,7 +383,7 @@ function generate100Achievements() {
     cashTiers.forEach((amt, idx) => {
         list.push({
             id: `ach_cash_${amt}`,
-            title: amt >= 1000000 ? 'Emoji Billionaire' : `Tycoon Rank ${idx + 1}`,
+            title: amt >= 1000000 ? 'Card Vault Billionaire' : `Tycoon Rank ${idx + 1}`,
             desc: `Amass $${amt.toLocaleString()} in your cash balance`,
             reward: Math.max(50, Math.floor(amt * 0.1)),
             condition: (s) => s.money >= amt
@@ -410,7 +408,7 @@ function generate100Achievements() {
         list.push({
             id: `ach_dup_${num}`,
             title: `Recycle Tycoon ${idx + 1}`,
-            desc: `Sell ${num} duplicate emojis for cash`,
+            desc: `Sell ${num} duplicate cards for cash`,
             reward: 25 + num * 4,
             condition: (s) => (s.stats.duplicatesSold || 0) >= num
         });
@@ -422,57 +420,57 @@ function generate100Achievements() {
         list.push({
             id: `ach_inspect_${num}`,
             title: `3D Virtuoso ${idx + 1}`,
-            desc: `Inspect emojis in the 3D Viewer ${num} times`,
+            desc: `Inspect cards in the 3D Viewer ${num} times`,
             reward: 20 + num * 4,
             condition: (s) => (s.stats.inspected3D || 0) >= num
         });
     });
 
     // 71-84: Rarity Firsts & Tier Completions (14)
-    list.push({ id: 'ach_r_c1', title: 'First Common', desc: 'Find your first Common emoji', reward: 15, condition: (s) => hasRarity(s, ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'god']) });
-    list.push({ id: 'ach_r_c10', title: 'Common Novice', desc: 'Own at least 10 Common emojis', reward: 35, condition: (s) => countInRarity(s, 'common') >= 10 });
-    list.push({ id: 'ach_r_call', title: 'Common Master', desc: 'Collect all 25 Common emojis', reward: 120, condition: (s) => countInRarity(s, 'common') >= 25 });
+    list.push({ id: 'ach_r_c1', title: 'First Common', desc: 'Find your first Common card', reward: 15, condition: (s) => hasRarity(s, ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'god']) });
+    list.push({ id: 'ach_r_c10', title: 'Common Novice', desc: 'Own at least 10 Common cards', reward: 35, condition: (s) => countInRarity(s, 'common') >= 10 });
+    list.push({ id: 'ach_r_call', title: 'Common Master', desc: 'Collect all 25 Common cards', reward: 120, condition: (s) => countInRarity(s, 'common') >= 25 });
 
-    list.push({ id: 'ach_r_u1', title: 'Uncommon Spark', desc: 'Find your first Uncommon emoji', reward: 25, condition: (s) => hasRarity(s, ['uncommon', 'rare', 'epic', 'legendary', 'mythic', 'god']) });
-    list.push({ id: 'ach_r_u10', title: 'Uncommon Adept', desc: 'Own at least 10 Uncommon emojis', reward: 60, condition: (s) => countInRarity(s, 'uncommon') >= 10 });
-    list.push({ id: 'ach_r_uall', title: 'Uncommon Master', desc: 'Collect all 25 Uncommon emojis', reward: 200, condition: (s) => countInRarity(s, 'uncommon') >= 25 });
+    list.push({ id: 'ach_r_u1', title: 'Uncommon Spark', desc: 'Find your first Uncommon card', reward: 25, condition: (s) => hasRarity(s, ['uncommon', 'rare', 'epic', 'legendary', 'mythic', 'god']) });
+    list.push({ id: 'ach_r_u10', title: 'Uncommon Adept', desc: 'Own at least 10 Uncommon cards', reward: 60, condition: (s) => countInRarity(s, 'uncommon') >= 10 });
+    list.push({ id: 'ach_r_uall', title: 'Uncommon Master', desc: 'Collect all 25 Uncommon cards', reward: 200, condition: (s) => countInRarity(s, 'uncommon') >= 25 });
 
-    list.push({ id: 'ach_r_r1', title: 'Rare Discoverer', desc: 'Find your first Rare emoji', reward: 40, condition: (s) => hasRarity(s, ['rare', 'epic', 'legendary', 'mythic', 'god']) });
-    list.push({ id: 'ach_r_r10', title: 'Rare Connoisseur', desc: 'Own at least 10 Rare emojis', reward: 100, condition: (s) => countInRarity(s, 'rare') >= 10 });
-    list.push({ id: 'ach_r_rall', title: 'Rare Master', desc: 'Collect all 20 Rare emojis', reward: 350, condition: (s) => countInRarity(s, 'rare') >= 20 });
+    list.push({ id: 'ach_r_r1', title: 'Rare Discoverer', desc: 'Find your first Rare card', reward: 40, condition: (s) => hasRarity(s, ['rare', 'epic', 'legendary', 'mythic', 'god']) });
+    list.push({ id: 'ach_r_r10', title: 'Rare Connoisseur', desc: 'Own at least 10 Rare cards', reward: 100, condition: (s) => countInRarity(s, 'rare') >= 10 });
+    list.push({ id: 'ach_r_rall', title: 'Rare Master', desc: 'Collect all 20 Rare cards', reward: 350, condition: (s) => countInRarity(s, 'rare') >= 20 });
 
-    list.push({ id: 'ach_r_e1', title: 'Epic Awakening', desc: 'Find your first Epic emoji', reward: 80, condition: (s) => hasRarity(s, ['epic', 'legendary', 'mythic', 'god']) });
-    list.push({ id: 'ach_r_eall', title: 'Epic Master', desc: 'Collect all 15 Epic emojis', reward: 600, condition: (s) => countInRarity(s, 'epic') >= 15 });
+    list.push({ id: 'ach_r_e1', title: 'Epic Awakening', desc: 'Find your first Epic card', reward: 80, condition: (s) => hasRarity(s, ['epic', 'legendary', 'mythic', 'god']) });
+    list.push({ id: 'ach_r_eall', title: 'Epic Master', desc: 'Collect all 15 Epic cards', reward: 600, condition: (s) => countInRarity(s, 'epic') >= 15 });
 
-    list.push({ id: 'ach_r_l1', title: 'Golden God Pull', desc: 'Find your first Legendary emoji!', reward: 250, condition: (s) => hasRarity(s, ['legendary', 'mythic', 'god']) });
-    list.push({ id: 'ach_r_lall', title: 'Legendary Master', desc: 'Collect all 10 Legendary emojis', reward: 1200, condition: (s) => countInRarity(s, 'legendary') >= 10 });
+    list.push({ id: 'ach_r_l1', title: 'Golden God Pull', desc: 'Find your first Legendary card!', reward: 250, condition: (s) => hasRarity(s, ['legendary', 'mythic', 'god']) });
+    list.push({ id: 'ach_r_lall', title: 'Legendary Master', desc: 'Collect all 10 Legendary cards', reward: 1200, condition: (s) => countInRarity(s, 'legendary') >= 10 });
 
-    list.push({ id: 'ach_r_m1', title: 'Mythic Multiverse', desc: 'Find your first Mythic emoji!', reward: 800, condition: (s) => hasRarity(s, ['mythic', 'god']) });
+    list.push({ id: 'ach_r_m1', title: 'Mythic Multiverse', desc: 'Find your first Mythic card!', reward: 800, condition: (s) => hasRarity(s, ['mythic', 'god']) });
 
-    // 85: THE GOD EMOJI PULL!
+    // 85: THE GOD MONSTER PULL!
     list.push({
         id: 'ach_r_god',
         title: '🌟 TOUCHED BY GOD 🌟',
-        desc: 'Pull THE PRIMORDIAL GOD (0.000001% chance)!',
+        desc: 'Pull the OMNI-CHAOS DEITY (0.000001% chance)!',
         reward: 50000,
         condition: (s) => hasRarity(s, ['god'])
     });
 
     // 86-93: Foils & Special Editions (8)
-    list.push({ id: 'ach_foil_holo', title: 'Shiny Sparkle', desc: 'Pull your first Holo Foil emoji', reward: 50, condition: (s) => s.inventory.some(i => i.foil === 'holo') });
-    list.push({ id: 'ach_foil_gold', title: 'Midas Touch', desc: 'Pull your first Golden Edition emoji', reward: 100, condition: (s) => s.inventory.some(i => i.foil === 'gold') });
-    list.push({ id: 'ach_foil_glitch', title: 'Reality Glitch', desc: 'Pull your first Prismatic Glitch emoji (1% foil chance)', reward: 300, condition: (s) => s.inventory.some(i => i.foil === 'glitch') });
-    list.push({ id: 'ach_foil_3holo', title: 'Holo Enthusiast', desc: 'Own 3 or more Holo Foil emojis', reward: 100, condition: (s) => s.inventory.filter(i => i.foil === 'holo').length >= 3 });
-    list.push({ id: 'ach_foil_5holo', title: 'Holo Collector', desc: 'Own 5 or more Holo Foil emojis', reward: 180, condition: (s) => s.inventory.filter(i => i.foil === 'holo').length >= 5 });
-    list.push({ id: 'ach_foil_3gold', title: 'Golden Hoard', desc: 'Own 3 or more Golden Edition emojis', reward: 250, condition: (s) => s.inventory.filter(i => i.foil === 'gold').length >= 3 });
+    list.push({ id: 'ach_foil_holo', title: 'Shiny Sparkle', desc: 'Pull your first Holo Foil card', reward: 50, condition: (s) => s.inventory.some(i => i.foil === 'holo') });
+    list.push({ id: 'ach_foil_gold', title: 'Midas Touch', desc: 'Pull your first Golden Edition card', reward: 100, condition: (s) => s.inventory.some(i => i.foil === 'gold') });
+    list.push({ id: 'ach_foil_glitch', title: 'Reality Glitch', desc: 'Pull your first Prismatic Glitch card (1% foil chance)', reward: 300, condition: (s) => s.inventory.some(i => i.foil === 'glitch') });
+    list.push({ id: 'ach_foil_3holo', title: 'Holo Enthusiast', desc: 'Own 3 or more Holo Foil cards', reward: 100, condition: (s) => s.inventory.filter(i => i.foil === 'holo').length >= 3 });
+    list.push({ id: 'ach_foil_5holo', title: 'Holo Collector', desc: 'Own 5 or more Holo Foil cards', reward: 180, condition: (s) => s.inventory.filter(i => i.foil === 'holo').length >= 5 });
+    list.push({ id: 'ach_foil_3gold', title: 'Golden Hoard', desc: 'Own 3 or more Golden Edition cards', reward: 250, condition: (s) => s.inventory.filter(i => i.foil === 'gold').length >= 3 });
     list.push({ id: 'ach_foil_all_tiers', title: 'Foil Royalty', desc: 'Own at least one of every foil tier (Holo, Gold, Glitch)', reward: 500, condition: (s) => s.inventory.some(i => i.foil === 'holo') && s.inventory.some(i => i.foil === 'gold') && s.inventory.some(i => i.foil === 'glitch') });
-    list.push({ id: 'ach_foil_rare_holo', title: 'Rare Hologram', desc: 'Own a Rare or higher emoji in Holo, Gold or Glitch foil', reward: 150, condition: (s) => s.inventory.some(i => i.foil !== 'standard' && ['rare', 'epic', 'legendary', 'mythic', 'god'].includes(getRarity(i))) });
+    list.push({ id: 'ach_foil_rare_holo', title: 'Rare Hologram', desc: 'Own a Rare or higher card in Holo, Gold or Glitch foil', reward: 150, condition: (s) => s.inventory.some(i => i.foil !== 'standard' && ['rare', 'epic', 'legendary', 'mythic', 'god'].includes(getRarity(i))) });
 
     // 94-100: Grand Milestones & Special Feats (7)
     list.push({ id: 'ach_earn_5k', title: 'Total Revenue $5,000', desc: 'Earn a lifetime total of $5,000 cash', reward: 250, condition: (s) => (s.stats.totalEarned || 0) >= 5000 });
     list.push({ id: 'ach_earn_25k', title: 'Total Revenue $25,000', desc: 'Earn a lifetime total of $25,000 cash', reward: 1000, condition: (s) => (s.stats.totalEarned || 0) >= 25000 });
     list.push({ id: 'ach_earn_100k', title: 'Total Revenue $100,000', desc: 'Earn a lifetime total of $100,000 cash', reward: 5000, condition: (s) => (s.stats.totalEarned || 0) >= 100000 });
-    list.push({ id: 'ach_mythic_all', title: 'Pantheon of Mythics', desc: 'Collect all 4 Mythic tier emojis', reward: 3000, condition: (s) => countInRarity(s, 'mythic') >= 4 });
+    list.push({ id: 'ach_mythic_all', title: 'Pantheon of Mythics', desc: 'Collect all 4 Mythic tier cards', reward: 3000, condition: (s) => countInRarity(s, 'mythic') >= 4 });
     list.push({ id: 'ach_worth_10k', title: 'Ten Grand Vault', desc: 'Reach $10,000 in combined net portfolio value', reward: 400, condition: (s) => {
         let val = s.money;
         s.inventory.forEach(it => {
@@ -489,7 +487,7 @@ function generate100Achievements() {
         });
         return val >= 50000;
     }});
-    list.push({ id: 'ach_vault_god_ruler', title: 'DIVINE VAULT RULER', desc: 'Own 95+ emojis and have over $100,000 in cash', reward: 25000, condition: (s) => countUnique(s) >= 95 && s.money >= 100000 });
+    list.push({ id: 'ach_vault_god_ruler', title: 'DIVINE VAULT RULER', desc: 'Own 95+ cards and have over $100,000 in cash', reward: 25000, condition: (s) => countUnique(s) >= 95 && s.money >= 100000 });
 
     return list;
 }

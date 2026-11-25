@@ -343,11 +343,28 @@ class Emoji3DViewer {
             ctx.strokeStyle = rarityCfg.color;
             ctx.stroke();
 
-            // Giant Emoji
-            ctx.font = '320px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(this.currentEmojiData.emoji, 512, 570);
+            // Character Monster Art
+            if (this.currentEmojiData.image) {
+                const img = new Image();
+                img.onload = () => {
+                    const aspect = img.width / img.height;
+                    let drawW = 540;
+                    let drawH = 540;
+                    if (aspect > 1) {
+                        drawH = drawW / aspect;
+                    } else {
+                        drawW = drawH * aspect;
+                    }
+                    ctx.drawImage(img, 512 - drawW / 2, 570 - drawH / 2, drawW, drawH);
+                    texture.needsUpdate = true;
+                };
+                img.src = this.currentEmojiData.image;
+            } else if (this.currentEmojiData.emoji) {
+                ctx.font = '320px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.currentEmojiData.emoji, 512, 570);
+            }
 
             // Foil Edition Pill
             if (foil !== 'standard') {
@@ -495,10 +512,27 @@ class Emoji3DViewer {
 
         if (!isBack) {
             // Front Coin Face
-            ctx.font = '380px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(this.currentEmojiData.emoji, 512, 512);
+            if (this.currentEmojiData.image) {
+                const img = new Image();
+                img.onload = () => {
+                    const aspect = img.width / img.height;
+                    let drawW = 440;
+                    let drawH = 440;
+                    if (aspect > 1) {
+                        drawH = drawW / aspect;
+                    } else {
+                        drawW = drawH * aspect;
+                    }
+                    ctx.drawImage(img, 512 - drawW / 2, 512 - drawH / 2, drawW, drawH);
+                    texture.needsUpdate = true;
+                };
+                img.src = this.currentEmojiData.image;
+            } else if (this.currentEmojiData.emoji) {
+                ctx.font = '380px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.currentEmojiData.emoji, 512, 512);
+            }
 
             // Arc text top: Emoji Name
             ctx.fillStyle = '#ffffff';

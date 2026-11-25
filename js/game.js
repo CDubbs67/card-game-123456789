@@ -517,7 +517,7 @@ class EmojiGame {
                         </div>
 
                         <div class="my-auto text-center">
-                            <div class="text-6xl drop-shadow-lg transform transition-transform hover:scale-110">${card.emojiData.emoji}</div>
+                            <img src="${card.emojiData.image}" class="h-20 max-w-[90px] mx-auto object-contain drop-shadow-lg transform transition-transform hover:scale-110">
                             <div class="text-sm font-bold text-white mt-2 truncate">${card.emojiData.name}</div>
                             ${card.foil !== 'standard' ? `<div class="text-[10px] font-bold text-cyan-300 mt-0.5">${foilCfg.name}</div>` : ''}
                         </div>
@@ -682,7 +682,7 @@ class EmojiGame {
 
         this.addMoney(sellValue);
         window.soundManager.playCoin();
-        this.showToast(`Sold 1x ${emojiData.emoji} for +$${sellValue}!`, 'success');
+        this.showToast(`Sold 1x ${emojiData.name} for +$${sellValue}!`, 'success');
         this.renderAll();
     }
 
@@ -925,7 +925,7 @@ class EmojiGame {
 
             tr.innerHTML = `
                 <td class="p-3 text-slate-500">#${idx + 1}</td>
-                <td class="p-3 text-2xl">${emoji.emoji}</td>
+                <td class="p-3"><img src="${emoji.image}" class="w-10 h-10 object-contain mx-auto"></td>
                 <td class="p-3 font-bold text-white">${emoji.name}</td>
                 <td class="p-3">
                     <span class="px-2 py-0.5 rounded-full text-[10px] uppercase font-black ${rCfg.badgeBg} ${rCfg.textColor}">
@@ -1106,10 +1106,10 @@ class EmojiGame {
                     </div>
 
                     <div class="my-3 text-center">
-                        <div class="text-5xl group-hover:scale-125 transition-transform duration-300 drop-shadow-md">
-                            ${emojiData.emoji}
+                        <div class="h-20 flex items-center justify-center my-2">
+                            <img src="${emojiData.image}" class="max-h-20 max-w-[85px] object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
                         </div>
-                        <h4 class="text-sm font-bold text-white mt-3 truncate">${emojiData.name}</h4>
+                        <h4 class="text-sm font-bold text-white mt-2 truncate">${emojiData.name}</h4>
                         <p class="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-tight">"${emojiData.desc}"</p>
                         ${emojiData.rarity === 'god' 
                             ? `<div class="mt-2 text-[10px] bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 rounded-full px-2 py-0.5 font-bold animate-pulse">Odds: 0.000001%</div>`
@@ -1141,10 +1141,10 @@ class EmojiGame {
                     </div>
 
                     <div class="my-5 text-center">
-                        <div class="text-5xl filter grayscale contrast-200 brightness-0 opacity-20">
-                            ❓
+                        <div class="h-20 flex items-center justify-center my-2">
+                            <img src="${emojiData.image}" class="max-h-20 max-w-[85px] object-contain filter grayscale brightness-0 opacity-20">
                         </div>
-                        <h4 class="text-sm font-bold text-slate-500 mt-3">${emojiData.rarity === 'god' ? 'THE GOD EMOJI' : '???'}</h4>
+                        <h4 class="text-sm font-bold text-slate-500 mt-2">${emojiData.rarity === 'god' ? 'THE GOD CLASS' : '???'}</h4>
                         <p class="text-[11px] text-slate-600 mt-1">Open packs to unlock</p>
                         ${emojiData.rarity === 'god'
                             ? `<div class="mt-2 text-[10px] bg-yellow-400/10 text-yellow-300 border border-yellow-500/30 rounded-full px-2 py-0.5 font-bold animate-pulse">Odds: 0.000001%</div>`
