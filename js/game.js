@@ -18,6 +18,7 @@ class EmojiGame {
         this.bindEvents();
         this.checkAchievements();
         this.renderAll();
+        this.startEventWatcher();
 
         // Auto-save every 10 seconds
         setInterval(() => this.saveState(), 10000);
@@ -215,6 +216,89 @@ class EmojiGame {
         });
     }
 
+    isGodEventActive() {
+        const now = new Date();
+        // 2:45 PM every day = hour 14, minute 45 (14:45:00 - 14:45:59)
+        return (now.getHours() === 14 && now.getMinutes() === 45);
+    }
+
+    startEventWatcher() {
+        this.godEventNotified = false;
+        this.godConfettiInterval = null;
+
+        setInterval(() => {
+            const active = this.isGodEventActive();
+            const now = new Date();
+            const bannerEl = document.getElementById('god-event-banner');
+
+            if (active) {
+                const secondsLeft = 60 - now.getSeconds();
+                if (!this.godEventNotified) {
+                    this.godEventNotified = true;
+                    if (window.soundManager && window.soundManager.playGodFanfare) {
+                        window.soundManager.playGodFanfare();
+                    }
+                    this.triggerGodEventConfetti();
+                    this.showToast('⚡ 2:45 PM GOD EVENT ACTIVE! Every card pulled is the GOD CARD! ⚡', 'god');
+                }
+
+                if (bannerEl) {
+                    bannerEl.classList.remove('hidden');
+                    document.getElementById('god-event-timer').textContent = `${secondsLeft}s`;
+                }
+
+                // Periodic burst of confetti every 3 seconds during the event
+                if (!this.godConfettiInterval) {
+                    this.godConfettiInterval = setInterval(() => {
+                        if (this.isGodEventActive() && window.confetti) {
+                            window.confetti({ particleCount: 60, spread: 100, origin: { y: 0.1 } });
+                        }
+                    }, 3000);
+                }
+            } else {
+                if (this.godEventNotified) {
+                    this.godEventNotified = false;
+                    if (this.godConfettiInterval) {
+                        clearInterval(this.godConfettiInterval);
+                        this.godConfettiInterval = null;
+                    }
+                    this.showToast('⚡ The 2:45 PM God Event has ended! Normal pack odds restored.', 'info');
+                }
+                if (bannerEl) {
+                    bannerEl.classList.add('hidden');
+                }
+            }
+        }, 500);
+    }
+
+    triggerGodEventConfetti() {
+        if (!window.confetti) return;
+        const duration = 12 * 1000;
+        const end = Date.now() + duration;
+
+        const frame = () => {
+            window.confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 60,
+                origin: { x: 0, y: 0.15 },
+                colors: ['#ffd700', '#ff007f', '#00ffff', '#a855f7']
+            });
+            window.confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 60,
+                origin: { x: 1, y: 0.15 },
+                colors: ['#ffd700', '#ff007f', '#00ffff', '#a855f7']
+            });
+
+            if (Date.now() < end && this.isGodEventActive()) {
+                requestAnimationFrame(frame);
+            }
+        };
+        frame();
+    }
+
     // --- Progression & Economy ---
     addMoney(amount) {
         this.state.money += amount;
@@ -260,14 +344,15 @@ class EmojiGame {
         const cardCount = pack.cardsCount;
 
         for (let i = 0; i < cardCount; i++) {
-            // Check for 0.000001% God Class pull! (1 in 100,000,000 chance)
-            // 0.000001% = 0.00000001
-            if (Math.random() < 0.00000001) {
+            // Check for 2:45 PM God Event OR regular 0.000001% God Class pull!
+            if (this.isGodEventActive() || Math.random() < 0.00000001) {
                 const god = window.EMOJI_DATABASE.find(e => e.rarity === 'god');
                 if (god) {
+                    // During God Event, give exciting special foils
+                    const eventFoil = Math.random() < 0.4 ? 'glitch' : (Math.random() < 0.5 ? 'gold' : 'holo');
                     cards.push({
                         emojiData: god,
-                        foil: 'glitch', // God is born with cosmic glitch aura
+                        foil: this.isGodEventActive() ? eventFoil : 'glitch',
                         isRevealed: false,
                         isNew: !this.hasEmoji(god.id)
                     });
@@ -1112,7 +1197,8 @@ class EmojiGame {
         if (!container) return;
 
         const toast = document.createElement('div');
-        const bg = type === 'success' ? 'bg-emerald-600 border-emerald-400' :
+        const bg = type === 'god' ? 'bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-600 border-yellow-300 text-white shadow-[0_0_25px_rgba(250,204,21,0.6)] animate-pulse' :
+                   type === 'success' ? 'bg-emerald-600 border-emerald-400' :
                    type === 'error' ? 'bg-rose-600 border-rose-400' :
                    type === 'achievement' ? 'bg-amber-600 border-yellow-300' :
                    type === 'warning' ? 'bg-amber-500 border-amber-300 text-black' :
