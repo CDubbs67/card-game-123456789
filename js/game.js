@@ -966,7 +966,11 @@ class EmojiGame {
         const q = search.toLowerCase().trim();
         let list = window.EMOJI_DATABASE.filter(e => e.id !== 'secret_master_1');
         if (q) {
-            list = list.filter(e => e.name.toLowerCase().includes(q) || e.emoji.includes(q) || e.rarity.toLowerCase().includes(q));
+            list = list.filter(e => 
+                (e.name && e.name.toLowerCase().includes(q)) || 
+                (e.desc && e.desc.toLowerCase().includes(q)) ||
+                (e.rarity && e.rarity.toLowerCase().includes(q))
+            );
         }
 
         list.forEach((emoji, idx) => {
@@ -1120,7 +1124,11 @@ class EmojiGame {
 
         // Search Query
         if (this.searchQuery) {
-            list = list.filter(e => e.name.toLowerCase().includes(this.searchQuery) || e.emoji.includes(this.searchQuery));
+            list = list.filter(e => 
+                (e.name && e.name.toLowerCase().includes(this.searchQuery)) || 
+                (e.desc && e.desc.toLowerCase().includes(this.searchQuery)) ||
+                (e.rarity && e.rarity.toLowerCase().includes(this.searchQuery))
+            );
         }
 
         if (list.length === 0) {
