@@ -17,6 +17,7 @@ class EmojiGame {
         this.init3D();
         this.bindEvents();
         this.checkAchievements();
+        this.checkGameCompletion();
         this.renderAll();
         this.startEventWatcher();
 
@@ -112,14 +113,6 @@ class EmojiGame {
             this.dom.searchInput.addEventListener('input', (e) => {
                 this.searchQuery = e.target.value.toLowerCase().trim();
                 this.renderIndex();
-            });
-        }
-
-        // Admin Summon God Event Button
-        const adminBtn = document.getElementById('admin-summon-god-btn');
-        if (adminBtn) {
-            adminBtn.addEventListener('click', () => {
-                this.triggerAdminGodEvent(60);
             });
         }
 
@@ -634,6 +627,7 @@ class EmojiGame {
 
         // Add to player inventory
         this.addEmojiToInventory(card.emojiData, card.foil);
+        this.checkGameCompletion();
 
         // If all cards revealed, show summary after a brief delay
         if (this.currentPackOpening.revealedCount === this.currentPackOpening.cards.length) {
@@ -915,6 +909,9 @@ class EmojiGame {
             this.saveState();
             this.renderAchievementsBadge();
         }
+
+        // Check if user has beaten the game (all 100 cards & all 100 achievements)
+        this.checkGameCompletion();
     }
 
     openAchievements() {
@@ -967,7 +964,7 @@ class EmojiGame {
         tbody.innerHTML = '';
 
         const q = search.toLowerCase().trim();
-        let list = window.EMOJI_DATABASE;
+        let list = window.EMOJI_DATABASE.filter(e => e.id !== 'secret_master_1');
         if (q) {
             list = list.filter(e => e.name.toLowerCase().includes(q) || e.emoji.includes(q) || e.rarity.toLowerCase().includes(q));
         }
@@ -1031,9 +1028,10 @@ class EmojiGame {
     }
 
     renderStats() {
-        const uniqueDiscovered = new Set(this.state.inventory.map(i => i.id)).size;
-        const totalEmojis = window.EMOJI_DATABASE.length;
-        const pct = Math.round((uniqueDiscovered / totalEmojis) * 100);
+        const uniqueBaseDiscovered = new Set((this.state.inventory || []).filter(i => i.id !== 'secret_master_1').map(i => i.id)).size;
+        const totalBase = 100;
+        const hasSecret = this.hasEmoji('secret_master_1');
+        const pct = Math.min(100, Math.round((uniqueBaseDiscovered / totalBase) * 100));
 
         let totalInventoryValue = 0;
         this.state.inventory.forEach(item => {
@@ -1044,7 +1042,9 @@ class EmojiGame {
             }
         });
 
-        document.getElementById('stat-unique-count').textContent = `${uniqueDiscovered} / ${totalEmojis}`;
+        document.getElementById('stat-unique-count').textContent = hasSecret 
+            ? `${uniqueBaseDiscovered} / ${totalBase} (+1 Secret 👑)` 
+            : `${uniqueBaseDiscovered} / ${totalBase}`;
         document.getElementById('stat-completion-pct').textContent = `${pct}%`;
         document.getElementById('stat-progress-bar').style.width = `${pct}%`;
         document.getElementById('stat-net-worth').textContent = `$${(this.state.money + totalInventoryValue).toLocaleString()}`;
@@ -1169,9 +1169,11 @@ class EmojiGame {
                         </div>
                         <h4 class="text-sm font-bold text-white mt-1 w-full text-center truncate px-1" title="${emojiData.name}">${emojiData.name}</h4>
                         <p class="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-tight text-center px-1">"${emojiData.desc}"</p>
-                        ${emojiData.rarity === 'god' 
-                            ? `<div class="mt-2 text-[10px] bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">Odds: 0.000001%</div>`
-                            : `<div class="mt-2 text-[10px] bg-slate-900/80 text-cyan-400 rounded-full px-2.5 py-0.5 font-mono text-center">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
+                        ${emojiData.rarity === 'master'
+                            ? `<div class="mt-2 text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/50 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">🏆 Game Beaten Reward</div>`
+                            : emojiData.rarity === 'god' 
+                                ? `<div class="mt-2 text-[10px] bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">Odds: 0.000001%</div>`
+                                : `<div class="mt-2 text-[10px] bg-slate-900/80 text-cyan-400 rounded-full px-2.5 py-0.5 font-mono text-center">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
                         }
                     </div>
 
@@ -1202,11 +1204,13 @@ class EmojiGame {
                         <div class="h-20 flex items-center justify-center my-2">
                             <img src="${emojiData.image}" class="max-h-20 max-w-[85px] object-contain filter grayscale brightness-0 opacity-20">
                         </div>
-                        <h4 class="text-sm font-bold text-slate-500 mt-1 w-full text-center truncate px-1">${emojiData.rarity === 'god' ? 'THE GOD CLASS' : '???'}</h4>
-                        <p class="text-[11px] text-slate-600 mt-1 text-center">Open packs to unlock</p>
-                        ${emojiData.rarity === 'god'
-                            ? `<div class="mt-2 text-[10px] bg-yellow-400/10 text-yellow-300 border border-yellow-500/30 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">Odds: 0.000001%</div>`
-                            : `<div class="mt-2 text-[10px] bg-slate-900/60 text-cyan-500 rounded-full px-2.5 py-0.5 font-mono text-center">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
+                        <h4 class="text-sm font-bold text-slate-500 mt-1 w-full text-center truncate px-1">${emojiData.rarity === 'master' ? 'SECRET MASTER CARD' : emojiData.rarity === 'god' ? 'THE GOD CLASS' : '???'}</h4>
+                        <p class="text-[11px] text-slate-600 mt-1 text-center">${emojiData.rarity === 'master' ? 'Beat the game to reveal' : 'Open packs to unlock'}</p>
+                        ${emojiData.rarity === 'master'
+                            ? `<div class="mt-2 text-[10px] bg-rose-500/10 text-rose-400 border border-rose-500/30 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">🏆 100% Completion Reward</div>`
+                            : emojiData.rarity === 'god'
+                                ? `<div class="mt-2 text-[10px] bg-yellow-400/10 text-yellow-300 border border-yellow-500/30 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">Odds: 0.000001%</div>`
+                                : `<div class="mt-2 text-[10px] bg-slate-900/60 text-cyan-500 rounded-full px-2.5 py-0.5 font-mono text-center">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
                         }
                     </div>
 
@@ -1265,9 +1269,102 @@ class EmojiGame {
 
         setTimeout(() => el.remove(), 700);
     }
+
+    // --- 100% Game Completion (Master Card Collector) ---
+    checkGameCompletion() {
+        if (this.state.gameBeaten) return;
+
+        // Base 100 monsters
+        const baseMonsters = window.EMOJI_DATABASE.filter(e => e.id !== 'secret_master_1');
+        const ownedBaseIds = new Set((this.state.inventory || []).filter(i => i.id !== 'secret_master_1').map(i => i.id));
+        const allCardsCollected = baseMonsters.length >= 100 && baseMonsters.every(m => ownedBaseIds.has(m.id));
+
+        // 100 achievements
+        const allAchievementsDone = (this.state.unlockedAchievements || []).length >= 100;
+
+        if (allCardsCollected && allAchievementsDone) {
+            this.state.gameBeaten = true;
+            this.saveState();
+
+            // Bestow Secret Master Card
+            const secretCard = window.SECRET_CARD || window.EMOJI_DATABASE.find(e => e.id === 'secret_master_1');
+            if (secretCard && !this.hasEmoji(secretCard.id)) {
+                this.addEmojiToInventory(secretCard, 'glitch');
+            }
+
+            setTimeout(() => {
+                this.showMasterVictoryScreen();
+            }, 600);
+        }
+    }
+
+    showMasterVictoryScreen() {
+        const modal = document.getElementById('master-victory-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+
+        // Bestow Secret Card if not already in inventory
+        const secretCard = window.SECRET_CARD || window.EMOJI_DATABASE.find(e => e.id === 'secret_master_1');
+        if (secretCard && !this.hasEmoji(secretCard.id)) {
+            this.addEmojiToInventory(secretCard, 'glitch');
+        }
+
+        if (window.soundManager && window.soundManager.playGodFanfare) {
+            window.soundManager.playGodFanfare();
+        }
+
+        if (window.confetti) {
+            const end = Date.now() + 8 * 1000;
+            const frame = () => {
+                window.confetti({ particleCount: 6, angle: 60, spread: 65, origin: { x: 0 } });
+                window.confetti({ particleCount: 6, angle: 120, spread: 65, origin: { x: 1 } });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            };
+            frame();
+        }
+
+        const inspectBtn = document.getElementById('master-3d-inspect-btn');
+        if (inspectBtn) {
+            inspectBtn.onclick = () => {
+                modal.classList.add('hidden');
+                if (secretCard) {
+                    this.open3DViewerByEmoji(secretCard, 'glitch');
+                }
+            };
+        }
+
+        const closeBtn = document.getElementById('close-master-modal-btn');
+        if (closeBtn) {
+            closeBtn.onclick = () => {
+                modal.classList.add('hidden');
+            };
+        }
+
+        this.renderAll();
+    }
+
+    // Helper for testing game completion directly
+    beatGameForTesting() {
+        const baseMonsters = window.EMOJI_DATABASE.filter(e => e.id !== 'secret_master_1');
+        baseMonsters.forEach(m => {
+            if (!this.hasEmoji(m.id)) {
+                this.addEmojiToInventory(m, 'standard');
+            }
+        });
+        window.ACHIEVEMENTS.forEach(a => {
+            if (!this.state.unlockedAchievements.includes(a.id)) {
+                this.state.unlockedAchievements.push(a.id);
+            }
+        });
+        this.saveState();
+        this.renderAchievementsBadge();
+        this.checkGameCompletion();
+    }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
     window.game = new EmojiGame();
     window.summonGodEvent = (seconds = 60) => window.game.triggerAdminGodEvent(seconds);
+    window.testBeatGame = () => window.game.showMasterVictoryScreen();
+    window.beatGameNow = () => window.game.beatGameForTesting();
 });

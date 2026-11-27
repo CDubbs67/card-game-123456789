@@ -255,7 +255,12 @@ class Emoji3DViewer {
             // Front Card Texture
             // Background gradient
             const grad = ctx.createLinearGradient(0, 0, 1024, 1440);
-            if (rarity === 'god') {
+            if (rarity === 'master') {
+                grad.addColorStop(0, '#fda4af');
+                grad.addColorStop(0.25, '#f43f5e');
+                grad.addColorStop(0.65, '#6b21a8');
+                grad.addColorStop(1, '#05030a');
+            } else if (rarity === 'god') {
                 grad.addColorStop(0, '#fef08a');
                 grad.addColorStop(0.25, '#ec4899');
                 grad.addColorStop(0.6, '#8b5cf6');
@@ -490,7 +495,13 @@ class Emoji3DViewer {
 
         // Metallic radial gradient
         const grad = ctx.createRadialGradient(512, 512, 100, 512, 512, 500);
-        if (this.currentEmojiData.rarity === 'god') {
+        if (this.currentEmojiData.rarity === 'master') {
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.2, '#fda4af');
+            grad.addColorStop(0.5, '#f43f5e');
+            grad.addColorStop(0.8, '#581c87');
+            grad.addColorStop(1, '#020617');
+        } else if (this.currentEmojiData.rarity === 'god') {
             grad.addColorStop(0, '#ffffff');
             grad.addColorStop(0.2, '#fef08a');
             grad.addColorStop(0.5, '#ec4899');
@@ -832,7 +843,7 @@ class Emoji3DViewer {
         }
 
         const rarityCfg = window.RARITY_CONFIG[rarity] || window.RARITY_CONFIG.common;
-        const count = rarity === 'god' ? 320 : rarity === 'mythic' ? 180 : rarity === 'legendary' ? 120 : rarity === 'epic' ? 80 : 40;
+        const count = (rarity === 'master' || rarity === 'god') ? 350 : rarity === 'mythic' ? 180 : rarity === 'legendary' ? 120 : rarity === 'epic' ? 80 : 40;
 
         const geometry = new THREE.BufferGeometry();
         const positions = new Float32Array(count * 3);

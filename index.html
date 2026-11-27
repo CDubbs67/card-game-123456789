@@ -66,12 +66,6 @@
                 <button id="mute-toggle-btn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold rounded-full transition-all text-slate-300">
                     🔊 Sound
                 </button>
-
-                <!-- Admin: Summon God Event (Temporary Test Button) -->
-                <button id="admin-summon-god-btn" class="px-3 py-1.5 bg-gradient-to-r from-red-600 via-purple-600 to-indigo-600 hover:opacity-90 border border-yellow-400 text-yellow-300 text-xs font-black rounded-full shadow-lg transition-all animate-pulse flex items-center space-x-1" title="Temporary Admin Test Button to Summon 60s God Event">
-                    <span>⚡</span>
-                    <span>[Admin] Summon God Event</span>
-                </button>
             </div>
         </div>
     </header>
@@ -435,10 +429,58 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
+    <!-- Master Card Collector Victory Modal -->
+    <div id="master-victory-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 hidden">
+        <div class="relative w-full max-w-2xl bg-gradient-to-b from-slate-950 via-purple-950/80 to-slate-950 border-2 border-yellow-400/90 rounded-3xl p-6 sm:p-8 shadow-[0_0_80px_rgba(244,63,94,0.6)] text-center flex flex-col items-center overflow-hidden">
+            <!-- Background glow -->
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-gradient-to-tr from-rose-500/30 to-amber-400/30 blur-3xl pointer-events-none"></div>
+
+            <div class="text-4xl sm:text-5xl mb-2 animate-bounce">👑🏆👑</div>
+            <div class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-purple-600 text-white font-mono text-xs font-black uppercase tracking-widest shadow-lg mb-3 animate-pulse">
+                Game Beaten • 100% Completion
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-rose-300 to-cyan-300 tracking-tight mb-2">
+                YOU ARE NOW A MASTER CARD COLLECTOR!
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-lg mb-6 leading-relaxed">
+                You have achieved what few ever could: all <span class="text-amber-400 font-bold">100 Monsters</span> collected and all <span class="text-amber-400 font-bold">100 Achievements</span> conquered!
+                As your ultimate reward, the cosmos has unlocked the mythical <span class="text-rose-400 font-bold">Secret Master Card</span>:
+            </p>
+
+            <!-- Card showcase container -->
+            <div class="relative w-64 sm:w-72 aspect-[2.4/3.4] rounded-2xl bg-gradient-to-b from-rose-950 via-purple-950 to-slate-950 border-2 border-rose-400 shadow-[0_0_40px_rgba(244,63,94,0.8)] p-4 flex flex-col justify-between mb-6 group transform hover:scale-105 transition-all">
+                <div class="flex justify-between items-center">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-rose-300">MASTER SECRET</span>
+                    <span class="px-2 py-0.5 bg-gradient-to-r from-rose-500 to-amber-500 text-white text-[9px] font-black rounded-full animate-pulse">#101 EXCLUSIVE</span>
+                </div>
+                <div class="my-auto text-center">
+                    <img id="master-secret-card-img" src="assets/monsters/monster_secret.png" class="h-28 sm:h-32 max-w-[140px] mx-auto object-contain drop-shadow-[0_0_20px_rgba(244,63,94,0.7)] animate-pulse">
+                    <h3 class="text-sm sm:text-base font-black text-white mt-2 tracking-wide">ASTRAL ECLIPSE SOVEREIGN</h3>
+                    <div class="text-[10px] text-cyan-300 font-bold mt-0.5">✨ PRISMATIC GLITCH FOIL ✨</div>
+                </div>
+                <div class="pt-2 border-t border-rose-500/40 flex justify-between items-center text-xs">
+                    <span class="text-amber-400 font-mono font-bold">$100,000</span>
+                    <span class="text-rose-300 font-bold text-[11px]">Bestowed to You</span>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex flex-wrap gap-3 justify-center w-full">
+                <button id="master-3d-inspect-btn" class="flex-1 max-w-xs py-3 px-5 bg-gradient-to-r from-rose-600 via-purple-600 to-indigo-600 hover:opacity-90 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2">
+                    <span>🧊</span>
+                    <span>Inspect Secret Card in 3D</span>
+                </button>
+                <button id="close-master-modal-btn" class="py-3 px-6 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs sm:text-sm rounded-xl transition-all">
+                    Continue to Vault
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Game Scripts -->
     <script src="js/audio.js?v=2"></script>
     <script src="js/data.js?v=2"></script>
     <script src="js/three-viewer.js?v=2"></script>
-    <script src="js/game.js?v=3"></script>
+    <script src="js/game.js?v=4"></script>
 </body>
 </html>

@@ -76,6 +76,17 @@ const RARITY_CONFIG = {
         badgeBg: 'bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600',
         hexColor: 0xffffff,
         sortOrder: 7
+    },
+    master: {
+        name: 'Master Secret',
+        color: '#fb7185',
+        bg: 'from-rose-950 via-purple-950 to-slate-950',
+        border: 'border-rose-400 shadow-[0_0_35px_rgba(244,63,94,0.9)] animate-pulse',
+        glow: 'rgba(244, 63, 94, 1.0)',
+        textColor: 'text-rose-200 font-black',
+        badgeBg: 'bg-gradient-to-r from-rose-500 via-purple-600 to-amber-400 text-white',
+        hexColor: 0xfb7185,
+        sortOrder: 8
     }
 };
 
@@ -200,8 +211,13 @@ const EMOJI_DATABASE = [
     { id: 'm4', image: 'assets/monsters/monster_99.png', name: 'Pyroclastic Wyrm', rarity: 'mythic', value: 2000, desc: 'Born within the planet core, exhaling continent-shattering volcanic cataclysms.' },
 
     // --- 1 GOD CLASS (Monster 100) ---
-    { id: 'g1', image: 'assets/monsters/monster_100.png', name: 'OMNI-CHAOS DEITY', rarity: 'god', value: 250000, desc: 'The Supreme Omnipotent Deity. A composite primordial titan fusing fire, frost, acid, void, and draconic cosmic rage (0.000001% chance).' }
+    { id: 'g1', image: 'assets/monsters/monster_100.png', name: 'OMNI-CHAOS DEITY', rarity: 'god', value: 250000, desc: 'The Supreme Omnipotent Deity. A composite primordial titan fusing fire, frost, acid, void, and draconic cosmic rage (0.000001% chance).' },
+
+    // --- EXCLUSIVE SECRET MASTER CARD (UNLOCKED UPON 100% GAME COMPLETION) ---
+    { id: 'secret_master_1', image: 'assets/monsters/monster_secret.png', name: 'ASTRAL ECLIPSE SOVEREIGN', rarity: 'master', value: 500000, desc: 'The primordial sovereign of all realities. Bestowed exclusively upon true Master Card Collectors who have collected all 100 monsters and 100 achievements.' }
 ];
+
+const SECRET_CARD = EMOJI_DATABASE.find(e => e.id === 'secret_master_1');
 
 // Pack Configurations
 const PACK_CATALOG = [
@@ -317,6 +333,10 @@ function calculateEmojiDropChance(emojiId) {
     const emoji = EMOJI_DATABASE.find(e => e.id === emojiId);
     if (!emoji) return { bronze: 0, silver: 0, gold: 0, diamond: 0, cosmic: 0 };
 
+    if (emoji.rarity === 'master') {
+        return { bronze: 0, silver: 0, gold: 0, diamond: 0, cosmic: 0 };
+    }
+
     if (emoji.rarity === 'god') {
         return {
             bronze: 0.000001,
@@ -344,7 +364,7 @@ function calculateEmojiDropChance(emojiId) {
 function generate100Achievements() {
     const list = [];
     const getRarity = (item) => item.rarity || EMOJI_DATABASE.find(e => e.id === item.id)?.rarity;
-    const countUnique = (state) => new Set(state.inventory.map(i => i.id)).size;
+    const countUnique = (state) => new Set((state.inventory || []).filter(i => i.id !== 'secret_master_1').map(i => i.id)).size;
     const hasRarity = (state, rarityList) => state.inventory.some(i => {
         const r = getRarity(i);
         return rarityList.includes(r);
@@ -500,4 +520,5 @@ window.FOIL_CONFIG = FOIL_CONFIG;
 window.EMOJI_DATABASE = EMOJI_DATABASE;
 window.PACK_CATALOG = PACK_CATALOG;
 window.ACHIEVEMENTS = ACHIEVEMENTS;
+window.SECRET_CARD = SECRET_CARD;
 window.calculateEmojiDropChance = calculateEmojiDropChance;
