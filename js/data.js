@@ -209,7 +209,7 @@ const PACK_CATALOG = [
         id: 'pack_bronze',
         name: 'Starter Bronze Pack',
         tagline: 'Great for beginners!',
-        cost: 15,
+        cost: 12,
         cardsCount: 3,
         accentColor: '#b45309',
         borderGlow: 'hover:shadow-amber-700/50',
@@ -390,15 +390,16 @@ function generate100Achievements() {
         });
     });
 
-    // 39-50: Quick Cash Taps (12)
-    const tapTiers = [1, 5, 15, 25, 50, 75, 100, 150, 200, 300, 400, 500];
-    tapTiers.forEach((num, idx) => {
+    // 39-50: Total Vault Cards Collected (12)
+    const totalCardsInVault = (s) => (s.inventory || []).reduce((sum, item) => sum + (item.count || 1), 0);
+    const vaultTiers = [5, 10, 20, 35, 50, 75, 100, 150, 200, 300, 400, 500];
+    vaultTiers.forEach((num, idx) => {
         list.push({
-            id: `ach_tap_${num}`,
-            title: `Speed Clicker ${idx + 1}`,
-            desc: `Tap for Cash ${num} times`,
-            reward: 15 + num * 3,
-            condition: (s) => (s.stats.tapsDone || 0) >= num
+            id: `ach_vault_${num}`,
+            title: `Monster Collector ${idx + 1}`,
+            desc: `Collect a total of ${num} cards in your vault`,
+            reward: 20 + num * 3,
+            condition: (s) => totalCardsInVault(s) >= num
         });
     });
 

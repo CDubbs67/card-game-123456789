@@ -310,25 +310,51 @@ class Emoji3DViewer {
             ctx.strokeRect(56, 56, 912, 1328);
 
             // Header Banner
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
             ctx.beginPath();
-            this.drawRoundRect(ctx, 80, 80, 864, 110, 24);
+            this.drawRoundRect(ctx, 80, 75, 864, 120, 24);
             ctx.fill();
             ctx.lineWidth = 3;
             ctx.strokeStyle = rarityCfg.color;
             ctx.stroke();
 
-            // Name text
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 52px "Outfit", "Plus Jakarta Sans", sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillText(this.currentEmojiData.name, 115, 155);
+            // Right-side Rarity Badge Pill
+            const rarityText = rarityCfg.name.toUpperCase();
+            ctx.font = 'bold 30px "Outfit", sans-serif';
+            const badgeW = ctx.measureText(rarityText).width + 36;
+            const badgeH = 56;
+            const badgeX = 920 - badgeW;
+            const badgeY = 135 - badgeH / 2;
 
-            // Rarity Badge top right
             ctx.fillStyle = rarityCfg.color;
-            ctx.font = 'bold 36px "Outfit", sans-serif';
-            ctx.textAlign = 'right';
-            ctx.fillText(rarityCfg.name.toUpperCase(), 915, 153);
+            ctx.beginPath();
+            this.drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 16);
+            ctx.fill();
+
+            // Text inside rarity badge pill (centered)
+            ctx.fillStyle = (rarity === 'common' || rarity === 'god') ? '#0f172a' : '#ffffff';
+            ctx.font = 'bold 28px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(rarityText, badgeX + badgeW / 2, 135);
+
+            // Left-aligned Monster Name with dynamic auto-scaling to ALWAYS fit without overflowing!
+            const maxNameWidth = badgeX - 110 - 24;
+            const monsterName = this.currentEmojiData.name;
+            let nameFontSize = 46;
+            ctx.font = `bold ${nameFontSize}px "Outfit", "Plus Jakarta Sans", sans-serif`;
+            while (ctx.measureText(monsterName).width > maxNameWidth && nameFontSize > 22) {
+                nameFontSize -= 2;
+                ctx.font = `bold ${nameFontSize}px "Outfit", "Plus Jakarta Sans", sans-serif`;
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(0,0,0,0.85)';
+            ctx.shadowBlur = 6;
+            ctx.fillText(monsterName, 110, 135);
+            ctx.shadowBlur = 0;
 
             // Center Emoji Display Port
             const portGrad = ctx.createRadialGradient(512, 570, 50, 512, 570, 360);
@@ -373,8 +399,10 @@ class Emoji3DViewer {
                 this.drawRoundRect(ctx, 330, 860, 364, 60, 30);
                 ctx.fill();
                 ctx.fillStyle = '#000000';
-                ctx.font = 'bold 28px sans-serif';
-                ctx.fillText(`✨ ${window.FOIL_CONFIG[foil].name.toUpperCase()} ✨`, 512, 900);
+                ctx.font = 'bold 26px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`✨ ${window.FOIL_CONFIG[foil].name.toUpperCase()} ✨`, 512, 890);
             }
 
             // Description Box
@@ -388,10 +416,10 @@ class Emoji3DViewer {
 
             // Description text wrap
             ctx.fillStyle = '#e2e8f0';
-            ctx.font = '36px "Plus Jakarta Sans", sans-serif';
+            ctx.font = '32px "Plus Jakarta Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
-            this.wrapText(ctx, `"${this.currentEmojiData.desc}"`, 512, 990, 720, 48);
+            this.wrapText(ctx, `"${this.currentEmojiData.desc}"`, 512, 985, 720, 44);
 
             // Stats footer
             ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
@@ -400,15 +428,16 @@ class Emoji3DViewer {
             ctx.fill();
 
             const calculatedVal = Math.round(this.currentEmojiData.value * window.FOIL_CONFIG[foil].multiplier);
+            ctx.textBaseline = 'middle';
             ctx.fillStyle = '#facc15';
-            ctx.font = 'bold 42px "Outfit", sans-serif';
+            ctx.font = 'bold 40px "Outfit", sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText(`💰 Value: $${calculatedVal}`, 150, 1320);
+            ctx.fillText(`💰 Value: $${calculatedVal}`, 150, 1305);
 
             ctx.fillStyle = '#94a3b8';
-            ctx.font = '34px sans-serif';
+            ctx.font = 'bold 32px sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillText(`ID: #${this.currentEmojiData.id.toUpperCase()}`, 870, 1320);
+            ctx.fillText(`ID: #${this.currentEmojiData.id.toUpperCase()}`, 870, 1305);
 
         } else {
             // Back of Card Texture (Luxury Vault Crest)
@@ -440,7 +469,7 @@ class Emoji3DViewer {
 
             ctx.font = 'bold 54px "Orbitron", "Outfit", sans-serif';
             ctx.fillStyle = '#ffffff';
-            ctx.fillText('EMOJI VAULT', 512, 800);
+            ctx.fillText('MONSTER VAULT', 512, 800);
 
             ctx.font = '32px sans-serif';
             ctx.fillStyle = '#94a3b8';
@@ -534,29 +563,55 @@ class Emoji3DViewer {
                 ctx.fillText(this.currentEmojiData.emoji, 512, 512);
             }
 
-            // Arc text top: Emoji Name
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 50px "Outfit", sans-serif';
-            ctx.fillText(this.currentEmojiData.name.toUpperCase(), 512, 220);
+            // Arc text top: Monster Name (Centered & Auto-Scaled)
+            const monsterName = this.currentEmojiData.name.toUpperCase();
+            const maxCoinTextWidth = 500;
+            let coinFontSize = 42;
+            ctx.font = `bold ${coinFontSize}px "Outfit", sans-serif`;
+            while (ctx.measureText(monsterName).width > maxCoinTextWidth && coinFontSize > 18) {
+                coinFontSize -= 2;
+                ctx.font = `bold ${coinFontSize}px "Outfit", sans-serif`;
+            }
 
-            // Arc text bottom: Rarity
-            ctx.fillStyle = rarityCfg.color;
-            ctx.font = 'bold 44px "Outfit", sans-serif';
-            ctx.fillText(`★ ${rarityCfg.name.toUpperCase()} EDITION ★`, 512, 820);
-        } else {
-            // Back Coin Face
-            ctx.font = '220px sans-serif';
+            ctx.fillStyle = '#ffffff';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('👑', 512, 460);
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+            ctx.shadowBlur = 8;
+            ctx.fillText(monsterName, 512, 205);
+
+            // Arc text bottom: Rarity (Centered & Auto-Scaled)
+            const rarityLine = `★ ${rarityCfg.name.toUpperCase()} EDITION ★`;
+            let rarityFontSize = 34;
+            ctx.font = `bold ${rarityFontSize}px "Outfit", sans-serif`;
+            while (ctx.measureText(rarityLine).width > maxCoinTextWidth && rarityFontSize > 18) {
+                rarityFontSize -= 2;
+                ctx.font = `bold ${rarityFontSize}px "Outfit", sans-serif`;
+            }
+
+            ctx.fillStyle = rarityCfg.color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(rarityLine, 512, 820);
+            ctx.shadowBlur = 0;
+        } else {
+            // Back Coin Face
+            ctx.font = '180px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('👑', 512, 410);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 56px "Outfit", sans-serif';
-            ctx.fillText('EMOJI COIN', 512, 680);
+            ctx.font = 'bold 50px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('MONSTER COIN', 512, 610);
 
             ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 44px sans-serif';
-            ctx.fillText(`$${this.currentEmojiData.value} MINT VALUE`, 512, 770);
+            ctx.font = 'bold 38px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`$${this.currentEmojiData.value.toLocaleString()} MINT VALUE`, 512, 690);
         }
 
         const texture = new THREE.CanvasTexture(canvas);

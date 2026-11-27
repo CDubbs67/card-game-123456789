@@ -86,8 +86,6 @@ class EmojiGame {
             achievementsList: document.getElementById('achievements-list'),
             achievementsBadge: document.getElementById('achievements-badge'),
             toastContainer: document.getElementById('toast-container'),
-            carePackageBtn: document.getElementById('care-package-btn'),
-            quickTapBtn: document.getElementById('quick-tap-btn'),
             sellDuplicatesBtn: document.getElementById('sell-duplicates-btn'),
             searchInput: document.getElementById('search-input'),
             rarityFilterBtns: document.querySelectorAll('.filter-rarity-btn'),
@@ -103,40 +101,6 @@ class EmojiGame {
     }
 
     bindEvents() {
-        // Quick tap cash generator
-        if (this.dom.quickTapBtn) {
-            this.dom.quickTapBtn.addEventListener('click', (e) => {
-                const earn = Math.floor(Math.random() * 4) + 2; // $2 - $5
-                this.addMoney(earn);
-                this.state.stats.tapsDone++;
-                window.soundManager.playCoin();
-                this.showFloatingText(`+$${earn}`, e.clientX, e.clientY);
-                this.checkAchievements();
-            });
-        }
-
-        // Care package
-        if (this.dom.carePackageBtn) {
-            this.dom.carePackageBtn.addEventListener('click', () => {
-                const now = Date.now();
-                const cooldown = 60 * 1000; // 1 minute cooldown for fun playability
-                if (now - this.state.lastCarePackageTime > cooldown) {
-                    this.state.lastCarePackageTime = now;
-                    this.addMoney(50);
-                    window.soundManager.playCoin();
-                    if (window.confetti) {
-                        window.confetti({ particleCount: 40, spread: 60, origin: { y: 0.8 } });
-                    }
-                    this.showToast('🎁 Care package claimed! +$50', 'success');
-                    this.renderMoney();
-                    this.updateCarePackageTimer();
-                } else {
-                    const remaining = Math.ceil((cooldown - (now - this.state.lastCarePackageTime)) / 1000);
-                    this.showToast(`Care package ready in ${remaining}s!`, 'warning');
-                }
-            });
-        }
-
         // Sell duplicates
         if (this.dom.sellDuplicatesBtn) {
             this.dom.sellDuplicatesBtn.addEventListener('click', () => this.sellAllDuplicates());
@@ -249,9 +213,6 @@ class EmojiGame {
                 }
             });
         });
-
-        // Care package timer ticker
-        setInterval(() => this.updateCarePackageTimer(), 1000);
     }
 
     // --- Progression & Economy ---
@@ -271,24 +232,6 @@ class EmojiGame {
             return true;
         }
         return false;
-    }
-
-    updateCarePackageTimer() {
-        if (!this.dom.carePackageBtn) return;
-        const now = Date.now();
-        const cooldown = 60 * 1000;
-        const elapsed = now - this.state.lastCarePackageTime;
-
-        if (elapsed >= cooldown) {
-            this.dom.carePackageBtn.innerHTML = '🎁 Free Gift: Claim $50!';
-            this.dom.carePackageBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            this.dom.carePackageBtn.classList.add('animate-pulse');
-        } else {
-            const remaining = Math.ceil((cooldown - elapsed) / 1000);
-            this.dom.carePackageBtn.innerHTML = `🎁 Gift ready in ${remaining}s`;
-            this.dom.carePackageBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            this.dom.carePackageBtn.classList.remove('animate-pulse');
-        }
     }
 
     // --- Pack Unboxing Engine ---
@@ -443,7 +386,7 @@ class EmojiGame {
                     </div>
                     <div class="text-7xl animate-pulse">📦</div>
                     <div class="w-full text-center py-4 bg-black/60 backdrop-blur-sm border-t border-white/20">
-                        <p class="text-xs text-slate-300">${pack.cardsCount} COLLECTIBLE EMOJIS</p>
+                        <p class="text-xs text-slate-300 font-bold uppercase tracking-wider">${pack.cardsCount} COLLECTIBLE MONSTERS</p>
                         <span class="inline-block mt-2 px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-black font-black text-sm rounded-full uppercase shadow-lg tracking-wider animate-bounce">
                             CLICK TO RIP OPEN!
                         </span>
@@ -516,10 +459,10 @@ class EmojiGame {
                             ${card.isNew ? '<span class="px-1.5 py-0.5 bg-emerald-500 text-black text-[9px] font-black rounded-full animate-bounce">NEW!</span>' : ''}
                         </div>
 
-                        <div class="my-auto text-center">
+                        <div class="my-auto text-center w-full px-1 flex flex-col items-center justify-center">
                             <img src="${card.emojiData.image}" class="h-20 max-w-[90px] mx-auto object-contain drop-shadow-lg transform transition-transform hover:scale-110">
-                            <div class="text-sm font-bold text-white mt-2 truncate">${card.emojiData.name}</div>
-                            ${card.foil !== 'standard' ? `<div class="text-[10px] font-bold text-cyan-300 mt-0.5">${foilCfg.name}</div>` : ''}
+                            <div class="text-xs sm:text-sm font-bold text-white mt-2 truncate w-full text-center" title="${card.emojiData.name}">${card.emojiData.name}</div>
+                            ${card.foil !== 'standard' ? `<div class="text-[10px] font-bold text-cyan-300 mt-0.5 text-center">${foilCfg.name}</div>` : ''}
                         </div>
 
                         <div class="flex justify-between items-center pt-2 border-t border-white/10 text-xs">
@@ -609,7 +552,7 @@ class EmojiGame {
         summary.innerHTML = `
             <div class="mt-6 p-4 rounded-xl bg-slate-900/90 border border-slate-700 text-center max-w-lg mx-auto">
                 <h4 class="text-xl font-black text-white mb-1">🎉 Pack Opened!</h4>
-                <p class="text-slate-300 text-sm mb-3">Discovered <span class="text-emerald-400 font-bold">${newCount} new</span> emojis. Total Pack Value: <span class="text-amber-400 font-bold">$${totalValue}</span></p>
+                <p class="text-slate-300 text-sm mb-3">Discovered <span class="text-emerald-400 font-bold">${newCount} new</span> monsters. Total Pack Value: <span class="text-amber-400 font-bold">$${totalValue}</span></p>
                 <div class="flex flex-wrap gap-2 justify-center">
                     <button id="open-another-pack-btn" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-black font-black rounded-lg text-sm shadow-md transition-all">
                         Buy Another (${this.currentPackOpening.pack.name})
@@ -748,7 +691,7 @@ class EmojiGame {
             if (window.confetti) {
                 window.confetti({ particleCount: 50, spread: 60 });
             }
-            this.showToast(`Sold ${countSold} duplicates for +$${totalCash}!`, 'success');
+            this.showToast(`Sold ${countSold} duplicate monsters for +$${totalCash}!`, 'success');
             this.renderAll();
         } else {
             this.showToast('No duplicates to sell right now!', 'info');
@@ -1019,7 +962,7 @@ class EmojiGame {
                     <div class="bg-slate-900/60 rounded-xl p-2.5 mb-4 text-[11px] space-y-1">
                         <div class="flex justify-between text-slate-400">
                             <span>Cards Count:</span>
-                            <span class="text-white font-bold">${pack.cardsCount} Emojis</span>
+                            <span class="text-white font-bold">${pack.cardsCount} Monsters</span>
                         </div>
                         <div class="flex justify-between text-slate-400">
                             <span>Top Rarity Chance:</span>
@@ -1069,7 +1012,7 @@ class EmojiGame {
             grid.innerHTML = `
                 <div class="col-span-full py-16 text-center text-slate-400">
                     <span class="text-4xl block mb-2">🔍</span>
-                    No emojis match your current filter or search!
+                    No monsters match your current filter or search!
                 </div>
             `;
             return;
@@ -1105,15 +1048,15 @@ class EmojiGame {
                         </div>
                     </div>
 
-                    <div class="my-3 text-center">
+                    <div class="my-3 text-center flex flex-col items-center">
                         <div class="h-20 flex items-center justify-center my-2">
                             <img src="${emojiData.image}" class="max-h-20 max-w-[85px] object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
                         </div>
-                        <h4 class="text-sm font-bold text-white mt-2 truncate">${emojiData.name}</h4>
-                        <p class="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-tight">"${emojiData.desc}"</p>
+                        <h4 class="text-sm font-bold text-white mt-1 w-full text-center truncate px-1" title="${emojiData.name}">${emojiData.name}</h4>
+                        <p class="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-tight text-center px-1">"${emojiData.desc}"</p>
                         ${emojiData.rarity === 'god' 
-                            ? `<div class="mt-2 text-[10px] bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 rounded-full px-2 py-0.5 font-bold animate-pulse">Odds: 0.000001%</div>`
-                            : `<div class="mt-2 text-[10px] bg-slate-900/80 text-cyan-400 rounded-full px-2 py-0.5 font-mono">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
+                            ? `<div class="mt-2 text-[10px] bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">Odds: 0.000001%</div>`
+                            : `<div class="mt-2 text-[10px] bg-slate-900/80 text-cyan-400 rounded-full px-2.5 py-0.5 font-mono text-center">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
                         }
                     </div>
 
@@ -1140,15 +1083,15 @@ class EmojiGame {
                         <span class="text-xs font-mono text-slate-600">LOCKED</span>
                     </div>
 
-                    <div class="my-5 text-center">
+                    <div class="my-5 text-center flex flex-col items-center">
                         <div class="h-20 flex items-center justify-center my-2">
                             <img src="${emojiData.image}" class="max-h-20 max-w-[85px] object-contain filter grayscale brightness-0 opacity-20">
                         </div>
-                        <h4 class="text-sm font-bold text-slate-500 mt-2">${emojiData.rarity === 'god' ? 'THE GOD CLASS' : '???'}</h4>
-                        <p class="text-[11px] text-slate-600 mt-1">Open packs to unlock</p>
+                        <h4 class="text-sm font-bold text-slate-500 mt-1 w-full text-center truncate px-1">${emojiData.rarity === 'god' ? 'THE GOD CLASS' : '???'}</h4>
+                        <p class="text-[11px] text-slate-600 mt-1 text-center">Open packs to unlock</p>
                         ${emojiData.rarity === 'god'
-                            ? `<div class="mt-2 text-[10px] bg-yellow-400/10 text-yellow-300 border border-yellow-500/30 rounded-full px-2 py-0.5 font-bold animate-pulse">Odds: 0.000001%</div>`
-                            : `<div class="mt-2 text-[10px] bg-slate-900/60 text-cyan-500 rounded-full px-2 py-0.5 font-mono">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
+                            ? `<div class="mt-2 text-[10px] bg-yellow-400/10 text-yellow-300 border border-yellow-500/30 rounded-full px-2.5 py-0.5 font-bold animate-pulse text-center">Odds: 0.000001%</div>`
+                            : `<div class="mt-2 text-[10px] bg-slate-900/60 text-cyan-500 rounded-full px-2.5 py-0.5 font-mono text-center">Odds: ${this.getPrimaryOddsString(emojiData.id)}</div>`
                         }
                     </div>
 
