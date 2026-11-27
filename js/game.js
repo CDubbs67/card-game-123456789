@@ -115,6 +115,14 @@ class EmojiGame {
             });
         }
 
+        // Admin Summon God Event Button
+        const adminBtn = document.getElementById('admin-summon-god-btn');
+        if (adminBtn) {
+            adminBtn.addEventListener('click', () => {
+                this.triggerAdminGodEvent(60);
+            });
+        }
+
         // Rarity filters
         this.dom.rarityFilterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -218,8 +226,30 @@ class EmojiGame {
 
     isGodEventActive() {
         const now = new Date();
-        // 2:45 PM every day = hour 14, minute 45 (14:45:00 - 14:45:59)
-        return (now.getHours() === 14 && now.getMinutes() === 45);
+        const is245Daily = (now.getHours() === 14 && now.getMinutes() === 45);
+        const isManualAdmin = (this.manualGodEventEndTime && Date.now() < this.manualGodEventEndTime);
+        return Boolean(is245Daily || isManualAdmin);
+    }
+
+    getGodEventSecondsRemaining() {
+        if (this.manualGodEventEndTime && Date.now() < this.manualGodEventEndTime) {
+            return Math.max(0, Math.ceil((this.manualGodEventEndTime - Date.now()) / 1000));
+        }
+        const now = new Date();
+        if (now.getHours() === 14 && now.getMinutes() === 45) {
+            return 60 - now.getSeconds();
+        }
+        return 0;
+    }
+
+    triggerAdminGodEvent(durationSeconds = 60) {
+        this.manualGodEventEndTime = Date.now() + durationSeconds * 1000;
+        this.godEventNotified = false; // ensure immediate fanfare & confetti
+        if (window.soundManager && window.soundManager.playGodFanfare) {
+            window.soundManager.playGodFanfare();
+        }
+        this.triggerGodEventConfetti();
+        this.showToast('⚡ [ADMIN] God Event summoned for 60 seconds! All pack cards are GOD cards! ⚡', 'god');
     }
 
     startEventWatcher() {
@@ -228,23 +258,23 @@ class EmojiGame {
 
         setInterval(() => {
             const active = this.isGodEventActive();
-            const now = new Date();
             const bannerEl = document.getElementById('god-event-banner');
 
             if (active) {
-                const secondsLeft = 60 - now.getSeconds();
+                const secondsLeft = this.getGodEventSecondsRemaining();
                 if (!this.godEventNotified) {
                     this.godEventNotified = true;
                     if (window.soundManager && window.soundManager.playGodFanfare) {
                         window.soundManager.playGodFanfare();
                     }
                     this.triggerGodEventConfetti();
-                    this.showToast('⚡ 2:45 PM GOD EVENT ACTIVE! Every card pulled is the GOD CARD! ⚡', 'god');
+                    this.showToast('⚡ GOD EVENT ACTIVE! Every card pulled is the GOD CARD! ⚡', 'god');
                 }
 
                 if (bannerEl) {
                     bannerEl.classList.remove('hidden');
-                    document.getElementById('god-event-timer').textContent = `${secondsLeft}s`;
+                    const timerEl = document.getElementById('god-event-timer');
+                    if (timerEl) timerEl.textContent = `${secondsLeft}s`;
                 }
 
                 // Periodic burst of confetti every 3 seconds during the event
@@ -262,7 +292,7 @@ class EmojiGame {
                         clearInterval(this.godConfettiInterval);
                         this.godConfettiInterval = null;
                     }
-                    this.showToast('⚡ The 2:45 PM God Event has ended! Normal pack odds restored.', 'info');
+                    this.showToast('⚡ The God Event has ended! Normal pack odds restored.', 'info');
                 }
                 if (bannerEl) {
                     bannerEl.classList.add('hidden');
@@ -1239,4 +1269,5 @@ class EmojiGame {
 
 window.addEventListener('DOMContentLoaded', () => {
     window.game = new EmojiGame();
+    window.summonGodEvent = (seconds = 60) => window.game.triggerAdminGodEvent(seconds);
 });
